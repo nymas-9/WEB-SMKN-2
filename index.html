@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMK Negeri 2 Mojokerto — Beranda</title>
+  <meta name="description" content="Website resmi SMK Negeri 2 Mojokerto — Sekolah Menengah Kejuruan unggulan di Kota Mojokerto, Jawa Timur." />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============================================================ ANNOUNCEMENT BAR -->
+<div class="announce-bar">
+  <div class="container">
+    <div class="announce-ticker" id="announceTicker">
+      <div class="announce-item"><i class="fas fa-bullhorn"></i> PPDB 2025/2026 Dibuka — Daftar Sekarang!</div>
+      <div class="announce-item"><i class="fas fa-trophy"></i> Juara 1 LKS Provinsi Jawa Timur 2024 — Selamat!</div>
+      <div class="announce-item"><i class="fas fa-calendar"></i> Ujian Akhir Semester: 10–20 Juni 2025</div>
+      <div class="announce-item"><i class="fas fa-star"></i> Akreditasi A — SMK Negeri 2 Mojokerto</div>
+      <div class="announce-item"><i class="fas fa-bullhorn"></i> PPDB 2025/2026 Dibuka — Daftar Sekarang!</div>
+      <div class="announce-item"><i class="fas fa-trophy"></i> Juara 1 LKS Provinsi Jawa Timur 2024 — Selamat!</div>
+      <div class="announce-item"><i class="fas fa-calendar"></i> Ujian Akhir Semester: 10–20 Juni 2025</div>
+      <div class="announce-item"><i class="fas fa-star"></i> Akreditasi A — SMK Negeri 2 Mojokerto</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ FLOATING PILL NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo">S2</div>
+      <div class="nav-brand-text">
+        <strong>SMK Negeri 2</strong>
+        <span>Kota Mojokerto</span>
+      </div>
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li class="nav-item"><a href="index.html" class="nav-link active">Beranda</a></li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">Profil <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="#"><i class="fas fa-history"></i> Sejarah Sekolah</a>
+          <a href="#"><i class="fas fa-eye"></i> Visi &amp; Misi</a>
+          <a href="#"><i class="fas fa-sitemap"></i> Struktur Organisasi</a>
+          <a href="#"><i class="fas fa-certificate"></i> Akreditasi</a>
+          <a href="guru.html"><i class="fas fa-chalkboard-user"></i> Guru &amp; Staf</a>
+          <a href="school-roadmap.html"><i class="fas fa-road"></i> Roadmap Pengembangan</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="career-roadmap.html" class="nav-link">Program Keahlian</a></li>
+      <li class="nav-item"><a href="#ppdb" class="nav-link">PPDB</a></li>
+      <li class="nav-item"><a href="#berita" class="nav-link">Berita</a></li>
+      <li class="nav-item"><a href="#galeri" class="nav-link">Galeri</a></li>
+      <li class="nav-item"><a href="karya-siswa.html" class="nav-link">Karya Siswa</a></li>
+      <li class="nav-item"><a href="pkl-tracer.html" class="nav-link">PKL &amp; Alumni</a></li>
+      <li class="nav-item"><a href="#ppdb" class="nav-link nav-cta">Daftar PPDB</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============================================================ HERO SECTION -->
+<section class="hero" id="beranda">
+  <!-- Intro video: tampil dulu di atas konten hero, navbar & announcement bar tetap terlihat -->
+  <div class="hero-intro-layer" id="heroIntroLayer">
+    <video class="intro-video" id="introVideo" autoplay muted playsinline preload="auto" poster="images/hero-sekolah.jpg">
+      <source src="intro-video.mp4" type="video/mp4">
+    </video>
+    <button class="intro-skip-btn" id="introSkipBtn" type="button">
+      <span>Lewati Intro</span>
+      <i class="fas fa-forward"></i>
+    </button>
+  </div>
+
+  <!-- Background layers -->
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+  
+  <!-- Concentric dashed circles -->
+  <div class="hero-circles">
+    <div class="hero-circle"></div>
+    <div class="hero-circle"></div>
+    <div class="hero-circle"></div>
+    <div class="hero-circle"></div>
+    <div class="hero-circle"></div>
+  </div>
+  <div class="hero-particles" id="heroParticles"></div>
+
+  <!-- Top info bar -->
+  <div class="hero-topbar">
+    <div class="hero-topbar-left">
+      <div class="hero-topbar-item"><i class="fas fa-phone"></i> 0312 2292 9922</div>
+      <div class="hero-topbar-item"><i class="fas fa-envelope"></i> info@smkn2mojokerto.sch.id</div>
+      <div class="hero-topbar-item"><i class="fas fa-map-marker-alt"></i> Kel. Pulorejo, Kota Mojokerto</div>
+    </div>
+    <div class="hero-topbar-right">
+      <div class="hero-topbar-badge">
+        <span class="dot"></span>
+        PPDB 2025/2026 Dibuka
+      </div>
+    </div>
+  </div>
+
+  <!-- Main hero content -->
+  <div class="hero-main">
+    <div class="hero-content-wrap">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Sekolah Vokasi Unggulan Kota Mojokerto
+      </div>
+      <h1 class="hero-headline">
+        <span class="line">
+          <span class="word" style="animation-delay:0.1s">SMK</span>&nbsp;<span class="word" style="animation-delay:0.2s">Negeri</span>&nbsp;<span class="word highlight" style="animation-delay:0.3s">2</span>
+        </span>
+        <span class="line">
+          <span class="word" style="animation-delay:0.4s">Mojokerto</span>
+        </span>
+      </h1>
+      <p class="hero-desc">
+        Sekolah Vokasi Unggulan Kota Mojokerto — membekali generasi muda dengan kompetensi teknis, kreativitas, dan karakter unggul untuk siap kerja, kuliah, dan berwirausaha.
+      </p>
+      <div class="hero-badges">
+        <div class="hero-badge-pill"><i class="fas fa-certificate"></i> Akreditasi A</div>
+        <div class="hero-badge-pill"><i class="fas fa-award"></i> Terakreditasi Unggul</div>
+        <div class="hero-badge-pill"><i class="fas fa-industry"></i> 80+ Mitra Industri</div>
+      </div>
+      <div class="hero-btns">
+        <a href="#ppdb" class="btn-hero-primary">
+          <i class="fas fa-rocket"></i>
+          <span>Daftar Sekarang</span>
+        </a>
+        <a href="career-roadmap.html" class="btn-hero-glass">
+          <div class="play-icon"><i class="fas fa-play"></i></div>
+          Pelajari Lebih Lanjut
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="hero-scroll-indicator">
+    <div class="hero-scroll-text">Scroll Explore</div>
+    <div class="hero-scroll-line"></div>
+  </div>
+
+  <!-- Stats bar -->
+  <div class="hero-stats-bar">
+    <div class="hero-stats-inner">
+      <div class="hero-stat-item">
+        <div class="hero-stat-num" data-count="1200">0<span>+</span></div>
+        <div class="hero-stat-label">Siswa Aktif</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-num" data-count="5">0</div>
+        <div class="hero-stat-label">Program Keahlian</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-num" data-count="95">0<span>%</span></div>
+        <div class="hero-stat-label">Lulusan Terserap</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-num" data-count="80">0<span>+</span></div>
+        <div class="hero-stat-label">Mitra Industri</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PROFIL SECTION -->
+<section class="profil-section section-py" id="profil">
+  <div class="container">
+    <div class="profil-grid">
+      <div class="profil-visual" data-reveal="left">
+        <div class="profil-card-main">
+          <div class="profil-card-content">
+            <div class="profil-akreditasi"><i class="fas fa-certificate"></i> Akreditasi A &mdash; BAN-SM 2023</div>
+            <div class="profil-school-name">SMK Negeri 2<br>Kota Mojokerto</div>
+            <p style="font-size:0.875rem;color:var(--text-muted);line-height:1.7">
+              Berdiri sejak 1968, SMK Negeri 2 Mojokerto telah menjadi pilihan utama keluarga Mojokerto dalam menyiapkan generasi vokasi yang kompeten, berkarakter, dan siap bersaing di era global.
+            </p>
+            <div class="profil-stats-row">
+              <div class="profil-stat">
+                <div class="profil-stat-num">57+</div>
+                <div class="profil-stat-label">Tahun Berdiri</div>
+              </div>
+              <div class="profil-stat">
+                <div class="profil-stat-num">80+</div>
+                <div class="profil-stat-label">Guru &amp; Staff</div>
+              </div>
+              <div class="profil-stat">
+                <div class="profil-stat-num">1200+</div>
+                <div class="profil-stat-label">Siswa Aktif</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="profil-float">
+          <div class="profil-float-icon"><i class="fas fa-award"></i></div>
+          <div class="profil-float-text">
+            <strong>Juara LKS Provinsi</strong>
+            <span>Jawa Timur 2024</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="profil-content" data-reveal="right">
+        <div class="section-label">Tentang Kami</div>
+        <h2 class="section-title">Profil <span class="accent">Sekolah</span></h2>
+        <p class="section-desc">Mengenal lebih dekat visi, misi, dan komitmen SMK Negeri 2 Mojokerto dalam mencetak lulusan vokasi berkualitas.</p>
+
+        <div class="visi-misi-tabs" style="margin-top:2rem">
+          <button class="vm-tab active" onclick="switchVM('visi',this)">Visi</button>
+          <button class="vm-tab" onclick="switchVM('misi',this)">Misi</button>
+        </div>
+
+        <div class="vm-panel active" id="panel-visi">
+          <div class="vm-text">
+            "Menjadi sekolah menengah kejuruan yang menghasilkan lulusan beriman, bertaqwa, berkarakter, kompeten, berwawasan lingkungan, dan mampu bersaing di tingkat nasional maupun internasional."
+          </div>
+        </div>
+        <div class="vm-panel" id="panel-misi">
+          <div class="misi-list">
+            <div class="misi-item">
+              <div class="misi-num">1</div>
+              <div class="misi-text">Menyelenggarakan pendidikan dan pelatihan berbasis kompetensi yang relevan dengan kebutuhan industri</div>
+            </div>
+            <div class="misi-item">
+              <div class="misi-num">2</div>
+              <div class="misi-text">Mengembangkan karakter siswa yang berakhlak mulia, disiplin, dan bertanggung jawab</div>
+            </div>
+            <div class="misi-item">
+              <div class="misi-num">3</div>
+              <div class="misi-text">Membangun kemitraan strategis dengan dunia usaha dan industri untuk peningkatan kualitas lulusan</div>
+            </div>
+            <div class="misi-item">
+              <div class="misi-num">4</div>
+              <div class="misi-text">Menciptakan lingkungan belajar yang inovatif, kreatif, dan berwawasan teknologi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ LANYARD KEPALA SEKOLAH -->
+<section class="lanyard-section" id="sambutan">
+  <div class="container">
+    <div class="section-header center" data-reveal style="margin-bottom:3rem">
+      <div class="section-label">Sambutan</div>
+      <h2 class="section-title">Kepala <span class="accent">Sekolah</span></h2>
+      <p class="section-desc">Klik ID card untuk membaca pesan beliau</p>
+    </div>
+    <div class="lanyard-layout">
+      <!-- Lanyard Visual -->
+      <div class="lanyard-visual" data-reveal="left">
+        <div class="lanyard-rope"></div>
+        <div class="lanyard-clip"></div>
+        <!-- ID Card 3D Flip -->
+        <div class="id-card-scene" id="idCard" onclick="this.classList.toggle('flipped')" title="Klik untuk membalik ID card">
+          <div class="id-card-inner">
+            <!-- Depan -->
+            <div class="id-card-front">
+              <div class="id-card-stripe"></div>
+              <div class="id-card-header">
+                <div class="id-card-school-name">SMK Negeri 2<br>Mojokerto</div>
+                <div class="id-card-school-sub">Kota Mojokerto · Jawa Timur</div>
+              </div>
+              <div class="id-card-photo-wrap cutout-style">
+                <div class="id-card-name-scrim"></div>
+                <img class="id-card-cutout-photo" src="images/kepsek-nobg.png" alt="Kepala Sekolah" loading="lazy" />
+                <div class="id-card-overlay-text">
+                  <div class="id-card-name">Drs. H. Suhartono, M.Pd</div>
+                  <div class="id-card-role">Kepala Sekolah</div>
+                </div>
+              </div>
+              <div class="id-card-divider"></div>
+              <div class="id-card-nip">NIP. 19680512 199403 1 008</div>
+              <div class="id-card-footer">
+                <div class="id-card-barcode">
+                  <span style="height:18px"></span><span style="height:12px"></span><span style="height:20px"></span><span style="height:14px"></span><span style="height:18px"></span><span style="height:10px"></span><span style="height:16px"></span><span style="height:20px"></span><span style="height:12px"></span><span style="height:18px"></span><span style="height:14px"></span><span style="height:20px"></span>
+                </div>
+              </div>
+            </div>
+            <!-- Belakang -->
+            <div class="id-card-back">
+              <div class="id-card-back-icon"><i class="fas fa-comment-dots"></i></div>
+              <div class="id-card-back-quote">
+                Jadilah generasi vokasi yang tidak hanya terampil, tetapi juga berkarakter dan berintegritas. Masa depan bangsa ada di tangan kalian.
+              </div>
+              <div class="id-card-back-name">Drs. H. Suhartono, M.Pd</div>
+              <div class="id-card-back-title">Kepala SMK Negeri 2 Mojokerto</div>
+            </div>
+          </div>
+        </div>
+        <div class="lanyard-hint">
+          <i class="fas fa-hand-pointer"></i> Klik ID card untuk membalik
+        </div>
+      </div>
+
+      <!-- Konten Sambutan -->
+      <div class="lanyard-content" data-reveal="right">
+        <div class="section-label">Pesan Kepala Sekolah</div>
+        <h2 class="section-title" style="font-size:2rem">Sambutan <span class="accent">Kepala Sekolah</span></h2>
+        <div class="lanyard-quote-text">
+          Selamat datang di website resmi SMK Negeri 2 Mojokerto. Kami berkomitmen untuk mencetak generasi vokasi yang kompeten, berkarakter, dan siap bersaing di dunia industri global. Bersama seluruh civitas akademika, kami terus berinovasi demi masa depan pendidikan vokasi yang lebih baik.
+          <br><br>
+          Dengan dukungan 80+ mitra industri, fasilitas laboratorium modern, dan tenaga pendidik berpengalaman, SMK Negeri 2 Mojokerto hadir sebagai pilihan terbaik bagi putra-putri Anda dalam meraih masa depan yang cerah dan penuh peluang.
+        </div>
+        <div class="lanyard-sig">
+          <div class="lanyard-sig-icon"><i class="fas fa-signature"></i></div>
+          <div class="lanyard-sig-line"></div>
+          <div>
+            <div class="lanyard-sig-name">Drs. H. Suhartono, M.Pd</div>
+            <div class="lanyard-sig-title">Kepala SMK Negeri 2 Mojokerto</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ JURUSAN SECTION -->
+<section class="jurusan-section section-py" id="jurusan">
+  <div class="container">
+    <div class="section-header center" data-reveal>
+      <div class="section-label">Program Keahlian</div>
+      <h2 class="section-title">5 Jurusan <span class="gold">Unggulan</span></h2>
+      <p class="section-desc">Pilih jalur karier terbaik sesuai minat dan bakatmu. Geser untuk melihat semua jurusan.</p>
+    </div>
+    <div class="jurusan-carousel-wrap" data-reveal>
+      <div class="jurusan-stage" id="jurusanStage">
+        <!-- RPL -->
+        <div class="jurusan-card pos-center" data-idx="0" onclick="jurusanClick(0)">
+          <div class="jc-bg"></div>
+          <div class="jc-circle"></div>
+          <div class="jc-photo" style="background-image:url('images/RPL.png')"></div>
+          <div class="jc-content">
+            <div class="jc-abbr">RPL</div>
+            <div class="jc-name">Rekayasa Perangkat Lunak</div>
+            <div class="jc-sub">Teknologi Informasi · 240 Siswa · 95% Terserap</div>
+          </div>
+        </div>
+        <!-- DKV -->
+        <div class="jurusan-card pos-right" data-idx="1" onclick="jurusanClick(1)">
+          <div class="jc-bg"></div>
+          <div class="jc-circle"></div>
+          <div class="jc-photo" style="background-image:url('images/DKV.png')"></div>
+          <div class="jc-content">
+            <div class="jc-abbr">DKV</div>
+            <div class="jc-name">Desain Komunikasi Visual</div>
+            <div class="jc-sub">Seni &amp; Desain · 200 Siswa · 92% Terserap</div>
+          </div>
+        </div>
+        <!-- Kuliner -->
+        <div class="jurusan-card pos-hidden-right" data-idx="2" onclick="jurusanClick(2)">
+          <div class="jc-bg"></div>
+          <div class="jc-circle"></div>
+          <div class="jc-photo" style="background-image:url('images/Kuliner.png')"></div>
+          <div class="jc-content">
+            <div class="jc-abbr">KULINER</div>
+            <div class="jc-name">Tata Boga / Kuliner</div>
+            <div class="jc-sub">Pariwisata &amp; Kuliner · 180 Siswa · 90% Terserap</div>
+          </div>
+        </div>
+        <!-- APHP -->
+        <div class="jurusan-card pos-hidden-left" data-idx="3" onclick="jurusanClick(3)">
+          <div class="jc-bg"></div>
+          <div class="jc-circle"></div>
+          <div class="jc-photo" style="background-image:url('images/APHP.png')"></div>
+          <div class="jc-content">
+            <div class="jc-abbr">APHP</div>
+            <div class="jc-name">Agribisnis Pengolahan Hasil Pertanian</div>
+            <div class="jc-sub">Agribisnis · 160 Siswa · 88% Terserap</div>
+          </div>
+        </div>
+        <!-- LPS -->
+        <div class="jurusan-card pos-hidden-left" data-idx="4" onclick="jurusanClick(4)">
+          <div class="jc-bg"></div>
+          <div class="jc-circle"></div>
+          <div class="jc-photo" style="background-image:url('images/LPS.png')"></div>
+          <div class="jc-content">
+            <div class="jc-abbr">LPS</div>
+            <div class="jc-name">Layanan Perbankan Syariah</div>
+            <div class="jc-sub">Keuangan &amp; Perbankan · 120 Siswa · 93% Terserap</div>
+          </div>
+        </div>
+      </div>
+      <!-- Nav -->
+      <div class="carousel-nav">
+        <button class="carousel-btn" id="carouselPrev" onclick="jurusanPrev()" aria-label="Sebelumnya"><i class="fas fa-chevron-left"></i></button>
+        <div class="carousel-dots" id="carouselDots">
+          <div class="carousel-dot active" onclick="jurusanGoTo(0)"></div>
+          <div class="carousel-dot" onclick="jurusanGoTo(1)"></div>
+          <div class="carousel-dot" onclick="jurusanGoTo(2)"></div>
+          <div class="carousel-dot" onclick="jurusanGoTo(3)"></div>
+          <div class="carousel-dot" onclick="jurusanGoTo(4)"></div>
+        </div>
+        <button class="carousel-btn" id="carouselNext" onclick="jurusanNext()" aria-label="Berikutnya"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ FITUR UNGGULAN -->
+<section class="features-section section-py" id="fitur">
+  <div class="container">
+    <div class="section-header center" data-reveal>
+      <div class="section-label">Inovasi Digital</div>
+      <h2 class="section-title">3 Fitur <span class="accent">Unggulan</span></h2>
+      <p class="section-desc">Platform digital inovatif yang membedakan SMK Negeri 2 Mojokerto dari sekolah lainnya.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card" data-reveal data-delay="1">
+        <div class="feature-icon" style="background:linear-gradient(135deg,var(--teal-50),var(--teal-100))"><i class="fas fa-map-location-dot"></i></div>
+        <div class="feature-num">Fitur 01</div>
+        <div class="feature-title">Peta Karier &amp; Roadmap Kompetensi</div>
+        <div class="feature-desc">Visualisasi interaktif perjalanan belajar dari Kelas X hingga XII, lengkap dengan kompetensi, sertifikasi, dan pilihan karier di setiap tahap.</div>
+        <a href="career-roadmap.html" class="feature-link">Jelajahi Roadmap <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="feature-card" data-reveal data-delay="2">
+        <div class="feature-icon" style="background:linear-gradient(135deg,#FFF8E1,#FFE7A0)"><i class="fas fa-chart-line"></i></div>
+        <div class="feature-num">Fitur 02</div>
+        <div class="feature-title">Portal PKL &amp; Tracer Study Alumni</div>
+        <div class="feature-desc">Dashboard publik real-time: sebaran alumni, statistik PKL, mitra industri, dan visualisasi data lulusan yang transparan dan informatif.</div>
+        <a href="pkl-tracer.html" class="feature-link">Lihat Dashboard <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="feature-card" data-reveal data-delay="3">
+        <div class="feature-icon" style="background:linear-gradient(135deg,var(--teal-50),#CFEAEA)"><i class="fas fa-palette"></i></div>
+        <div class="feature-num">Fitur 03</div>
+        <div class="feature-title">Etalase Karya &amp; Portofolio Digital</div>
+        <div class="feature-desc">Galeri digital karya terbaik siswa dari semua jurusan. Filter berdasarkan jurusan dan tahun, dengan halaman portofolio publik per siswa.</div>
+        <a href="karya-siswa.html" class="feature-link">Lihat Karya <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ ROADMAP PENGEMBANGAN PREVIEW -->
+<section class="roadmap-preview-section" id="roadmap-preview">
+  <div class="roadmap-preview-orb roadmap-preview-orb-1"></div>
+  <div class="roadmap-preview-orb roadmap-preview-orb-2"></div>
+  <div class="container roadmap-preview-inner">
+    <div class="roadmap-preview-header">
+      <div data-reveal>
+        <div class="section-label">Visi Jangka Panjang</div>
+        <h2 class="section-title">Roadmap <span class="accent">Pengembangan</span> Sekolah</h2>
+        <p class="section-desc">Perjalanan transformasi SMKN 2 Mojokerto menuju sekolah vokasi rujukan nasional 2028.</p>
+        <div class="roadmap-overall-progress">
+          <div class="roadmap-progress-label">
+            <span>Pencapaian Keseluruhan</span>
+            <span style="color:var(--secondary);font-weight:700">45%</span>
+          </div>
+          <div class="roadmap-progress-bar">
+            <div class="roadmap-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+      <a href="school-roadmap.html" class="btn btn-primary" data-reveal style="flex-shrink:0">
+        <i class="fas fa-road"></i> Lihat Roadmap Lengkap
+      </a>
+    </div>
+
+    <div class="roadmap-timeline-preview" data-reveal>
+      <div class="rt-item" onclick="window.location='school-roadmap.html'">
+        <div class="rt-dot done"><i class="fas fa-check"></i></div>
+        <div class="rt-year">2020–2022</div>
+        <div class="rt-badge done">Selesai</div>
+        <div class="rt-desc">Renovasi lab, Akreditasi A, 10 mitra industri</div>
+      </div>
+      <div class="rt-item" onclick="window.location='school-roadmap.html'">
+        <div class="rt-dot done"><i class="fas fa-check"></i></div>
+        <div class="rt-year">2023–2024</div>
+        <div class="rt-badge done">Selesai</div>
+        <div class="rt-desc">Digitalisasi perpustakaan, Sertifikasi Cisco &amp; Oracle</div>
+      </div>
+      <div class="rt-item" onclick="window.location='school-roadmap.html'">
+        <div class="rt-dot running"><i class="fas fa-arrows-rotate"></i></div>
+        <div class="rt-year">2025</div>
+        <div class="rt-badge running">Berjalan</div>
+        <div class="rt-desc">Website baru, Lab IoT &amp; AI, 20 mitra industri</div>
+      </div>
+      <div class="rt-item" onclick="window.location='school-roadmap.html'">
+        <div class="rt-dot target"><i class="fas fa-bullseye"></i></div>
+        <div class="rt-year">2026</div>
+        <div class="rt-badge target">Target</div>
+        <div class="rt-desc">Akreditasi ISO, 25 mitra, Dual degree</div>
+      </div>
+      <div class="rt-item" onclick="window.location='school-roadmap.html'">
+        <div class="rt-dot target"><i class="fas fa-bullseye"></i></div>
+        <div class="rt-year">2027</div>
+        <div class="rt-badge target">Target</div>
+        <div class="rt-desc">Pusat Inovasi Vokasi Jatim, Magang luar negeri</div>
+      </div>
+      <div class="rt-item" onclick="window.location='school-roadmap.html'">
+        <div class="rt-dot vision"><i class="fas fa-rocket"></i></div>
+        <div class="rt-year">2028+</div>
+        <div class="rt-badge vision">Visi</div>
+        <div class="rt-desc">SMK Rujukan Nasional Teknik &amp; Digital</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ BERITA SECTION -->
+<section class="berita-section section-py" id="berita">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <div class="section-label">Informasi Terkini</div>
+      <h2 class="section-title">Berita &amp; <span class="accent">Artikel</span></h2>
+      <p class="section-desc">Ikuti perkembangan terbaru kegiatan, prestasi, dan informasi penting dari SMK Negeri 2 Mojokerto.</p>
+    </div>
+    <div class="berita-layout">
+      <div class="berita-featured" data-reveal="left">
+        <div class="berita-featured-img">
+          <div style="font-size:3rem"><i class="fas fa-trophy"></i></div>
+          <div class="berita-featured-cat">Prestasi</div>
+        </div>
+        <div class="berita-featured-body">
+          <div class="berita-meta">
+            <span><i class="fas fa-calendar"></i> 15 Mei 2025</span>
+            <span><i class="fas fa-eye"></i> 1.2K views</span>
+          </div>
+          <div class="berita-featured-title">Siswa RPL SMKN 2 Mojokerto Raih Juara 1 LKS Provinsi Jawa Timur 2024</div>
+          <div class="berita-featured-desc">Tim siswa jurusan Rekayasa Perangkat Lunak berhasil meraih juara pertama dalam Lomba Kompetensi Siswa (LKS) tingkat Provinsi Jawa Timur kategori Web Technologies, mengalahkan 38 sekolah peserta dari seluruh Jawa Timur.</div>
+        </div>
+      </div>
+      <div class="berita-list" data-reveal="right">
+        <div class="berita-item">
+          <div class="berita-item-img"><i class="fas fa-book"></i></div>
+          <div>
+            <div class="berita-item-cat">Akademik</div>
+            <div class="berita-item-title">PPDB 2025/2026 Resmi Dibuka, Kuota Terbatas</div>
+            <div class="berita-item-date"><i class="fas fa-calendar"></i> 1 Juni 2025</div>
+          </div>
+        </div>
+        <div class="berita-item">
+          <div class="berita-item-img"><i class="fas fa-handshake"></i></div>
+          <div>
+            <div class="berita-item-cat">Kemitraan</div>
+            <div class="berita-item-title">MoU dengan 5 Perusahaan Teknologi Nasional Ditandatangani</div>
+            <div class="berita-item-date"><i class="fas fa-calendar"></i> 28 Mei 2025</div>
+          </div>
+        </div>
+        <div class="berita-item">
+          <div class="berita-item-img"><i class="fas fa-graduation-cap"></i></div>
+          <div>
+            <div class="berita-item-cat">Kelulusan</div>
+            <div class="berita-item-title">100% Siswa Kelas XII Dinyatakan Lulus Ujian Nasional</div>
+            <div class="berita-item-date"><i class="fas fa-calendar"></i> 20 Mei 2025</div>
+          </div>
+        </div>
+        <div class="berita-item">
+          <div class="berita-item-img"><i class="fas fa-utensils"></i></div>
+          <div>
+            <div class="berita-item-cat">Kegiatan</div>
+            <div class="berita-item-title">Festival Kuliner Siswa SMKN 2 Mojokerto Sukses Digelar</div>
+            <div class="berita-item-date"><i class="fas fa-calendar"></i> 10 Mei 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PPDB SECTION -->
+<section class="ppdb-section section-py" id="ppdb">
+  <div class="ppdb-orb ppdb-orb-1"></div>
+  <div class="ppdb-orb ppdb-orb-2"></div>
+  <div class="ppdb-inner container">
+    <div class="ppdb-grid">
+      <div data-reveal="left">
+        <div class="section-label">Penerimaan Siswa Baru</div>
+        <h2 class="section-title">PPDB <span class="gold">2025/2026</span></h2>
+        <p class="section-desc">Bergabunglah dengan ribuan siswa berprestasi di SMK Negeri 2 Mojokerto. Pendaftaran dibuka terbatas!</p>
+        <div class="ppdb-countdown" id="countdown">
+          <div class="countdown-item"><div class="countdown-num" id="cd-hari">00</div><div class="countdown-label">Hari</div></div>
+          <div class="countdown-item"><div class="countdown-num" id="cd-jam">00</div><div class="countdown-label">Jam</div></div>
+          <div class="countdown-item"><div class="countdown-num" id="cd-menit">00</div><div class="countdown-label">Menit</div></div>
+          <div class="countdown-item"><div class="countdown-num" id="cd-detik">00</div><div class="countdown-label">Detik</div></div>
+        </div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="#" class="btn btn-primary"><i class="fas fa-rocket"></i> Daftar Sekarang</a>
+          <a href="#" class="btn btn-outline-white"><i class="fas fa-download"></i> Unduh Brosur</a>
+        </div>
+      </div>
+      <div data-reveal="right">
+        <div class="ppdb-alur">
+          <div class="ppdb-alur-title"><i class="fas fa-route" style="color:var(--secondary);margin-right:0.5rem"></i> Alur Pendaftaran</div>
+          <div class="alur-steps">
+            <div class="alur-step">
+              <div class="alur-dot">1</div>
+              <div class="alur-content">
+                <div class="alur-step-title">Registrasi Online</div>
+                <div class="alur-step-desc">Buat akun di portal PPDB dan isi formulir pendaftaran secara lengkap</div>
+              </div>
+            </div>
+            <div class="alur-step">
+              <div class="alur-dot">2</div>
+              <div class="alur-content">
+                <div class="alur-step-title">Upload Dokumen</div>
+                <div class="alur-step-desc">Unggah ijazah/SKL, rapor, KK, dan dokumen pendukung lainnya</div>
+              </div>
+            </div>
+            <div class="alur-step">
+              <div class="alur-dot">3</div>
+              <div class="alur-content">
+                <div class="alur-step-title">Seleksi &amp; Tes</div>
+                <div class="alur-step-desc">Ikuti tes akademik dan wawancara minat bakat sesuai jurusan pilihan</div>
+              </div>
+            </div>
+            <div class="alur-step">
+              <div class="alur-dot">4</div>
+              <div class="alur-content">
+                <div class="alur-step-title">Pengumuman &amp; Daftar Ulang</div>
+                <div class="alur-step-desc">Cek hasil seleksi dan lakukan daftar ulang untuk mengkonfirmasi kelulusan</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ GALERI SECTION -->
+<section class="galeri-section section-py" id="galeri">
+  <div class="container">
+    <div class="section-header center" data-reveal>
+      <div class="section-label">Dokumentasi Kegiatan</div>
+      <h2 class="section-title">Galeri <span class="accent">Kegiatan</span></h2>
+      <p class="section-desc">Momen-momen berharga dari berbagai kegiatan akademik, ekstrakurikuler, dan prestasi siswa.</p>
+    </div>
+    <div class="galeri-bento" data-reveal>
+      <div class="galeri-item galeri-item-1">
+        <div class="galeri-bg" style="background:linear-gradient(135deg,#098484,#10A3A3)"><i class="fas fa-graduation-cap"></i></div>
+        <div class="galeri-overlay"><div class="galeri-caption">Upacara Wisuda &amp; Pelepasan Siswa 2024</div></div>
+      </div>
+      <div class="galeri-item galeri-item-2">
+        <div class="galeri-bg" style="background:linear-gradient(135deg,#F9A825,#E65100)"><i class="fas fa-palette"></i></div>
+        <div class="galeri-overlay"><div class="galeri-caption">Pameran Karya DKV</div></div>
+      </div>
+      <div class="galeri-item galeri-item-3">
+        <div class="galeri-bg" style="background:linear-gradient(135deg,#076B6B,#098484)"><i class="fas fa-utensils"></i></div>
+        <div class="galeri-overlay"><div class="galeri-caption">Festival Kuliner Siswa</div></div>
+      </div>
+      <div class="galeri-item galeri-item-4">
+        <div class="galeri-bg" style="background:linear-gradient(135deg,#0a5f5f,#10A3A3)"><i class="fas fa-laptop-code"></i></div>
+        <div class="galeri-overlay"><div class="galeri-caption">Hackathon RPL 2024</div></div>
+      </div>
+      <div class="galeri-item galeri-item-5">
+        <div class="galeri-bg" style="background:linear-gradient(135deg,#E65100,#F9A825)"><i class="fas fa-seedling"></i></div>
+        <div class="galeri-overlay"><div class="galeri-caption">Praktik Lapangan APHP</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ EKSKUL SECTION -->
+<section class="ekskul-section section-py" id="ekskul">
+  <div class="container">
+    <div class="section-header center" data-reveal>
+      <div class="section-label">Pengembangan Diri</div>
+      <h2 class="section-title">Ekstrakurikuler <span class="accent">&amp; Organisasi</span></h2>
+      <p class="section-desc">Kembangkan bakat dan minatmu melalui 12 ekstrakurikuler dan organisasi siswa di SMK Negeri 2 Mojokerto.</p>
+    </div>
+    <div class="ekskul-grid">
+      <div class="ekskul-card" data-reveal data-delay="1"><div class="ekskul-photo" style="background-image:url('images/ekskul/basket.jpg')"></div><div class="ekskul-name">Basket</div><div class="ekskul-type">Ekstrakurikuler</div></div>
+      <div class="ekskul-card" data-reveal data-delay="2"><div class="ekskul-photo" style="background-image:url('images/ekskul/futsal.jpg')"></div><div class="ekskul-name">Futsal</div><div class="ekskul-type">Ekstrakurikuler</div></div>
+      <div class="ekskul-card" data-reveal data-delay="3"><div class="ekskul-photo" style="background-image:url('images/ekskul/voli.jpg')"></div><div class="ekskul-name">Bola Voli</div><div class="ekskul-type">Ekstrakurikuler</div></div>
+      <div class="ekskul-card" data-reveal data-delay="4"><div class="ekskul-photo" style="background-image:url('images/ekskul/silat.jpg')"></div><div class="ekskul-name">Pencak Silat</div><div class="ekskul-type">Ekstrakurikuler</div></div>
+      <div class="ekskul-card" data-reveal data-delay="1"><div class="ekskul-photo" style="background-image:url('images/ekskul/paskibra.jpg')"></div><div class="ekskul-name">Paskibra</div><div class="ekskul-type">Ekstrakurikuler</div></div>
+      <div class="ekskul-card" data-reveal data-delay="2"><div class="ekskul-photo" style="background-image:url('images/ekskul/pramuka.jpg')"></div><div class="ekskul-name">Pramuka</div><div class="ekskul-type">Ekstrakurikuler</div></div>
+      <div class="ekskul-card" data-reveal data-delay="3"><div class="ekskul-photo" style="background-image:url('images/ekskul/pmr.jpg')"></div><div class="ekskul-name">PMR</div><div class="ekskul-type">Ekstrakurikuler</div></div>
+      <div class="ekskul-card" data-reveal data-delay="4"><div class="ekskul-photo" style="background-image:url('images/ekskul/jurnalistik.jpg')"></div><div class="ekskul-name">Jurnalistik</div><div class="ekskul-type">Ekstrakurikuler</div></div>
+      <div class="ekskul-card" data-reveal data-delay="1"><div class="ekskul-photo" style="background-image:url('images/ekskul/banjari.jpg')"></div><div class="ekskul-name">Banjari</div><div class="ekskul-type">Ekstrakurikuler</div></div>
+      <div class="ekskul-card" data-reveal data-delay="2"><div class="ekskul-photo" style="background-image:url('images/ekskul/pena.jpg')"></div><div class="ekskul-name">PENA</div><div class="ekskul-type">Seni Mini Teater</div></div>
+      <div class="ekskul-card" data-reveal data-delay="3"><div class="ekskul-photo" style="background-image:url('images/ekskul/tari.jpg')"></div><div class="ekskul-name">Tari</div><div class="ekskul-type">Ekstrakurikuler</div></div>
+      <div class="ekskul-card" data-reveal data-delay="4"><div class="ekskul-photo" style="background-image:url('images/ekskul/pasus.jpg')"></div><div class="ekskul-name">Pasus</div><div class="ekskul-type">Pasukan Khusus</div></div>
+      <div class="ekskul-card" data-reveal data-delay="1"><div class="ekskul-photo" style="background-image:url('images/ekskul/osis.jpg')"></div><div class="ekskul-name">OSIS</div><div class="ekskul-type">Organisasi Siswa</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ KONTAK & FOOTER -->
+<section class="kontak-section section-py" id="kontak">
+  <div class="container">
+    <div class="kontak-grid">
+      <div class="kontak-info" data-reveal="left">
+        <div class="section-label">Hubungi Kami</div>
+        <h2 class="section-title">Kontak &amp; <span class="gold">Lokasi</span></h2>
+        <p class="section-desc">Kami siap membantu menjawab pertanyaan Anda seputar PPDB, program keahlian, dan informasi sekolah lainnya.</p>
+        <div class="kontak-items">
+          <div class="kontak-item">
+            <div class="kontak-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <div class="kontak-item-label">Alamat</div>
+              <a class="kontak-item-value" href="https://www.google.com/maps/search/?api=1&query=Jalan+Raya+Pulorejo%2C+Kelurahan+Pulorejo%2C+Kecamatan+Prajurit+Kulon%2C+Kota+Mojokerto%2C+Jawa+Timur+61325" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px;">Jl. Raya Pulorejo, Kel. Pulorejo, Kec. Prajurit Kulon, Kota Mojokerto, Jawa Timur 61325</a>
+            </div>
+          </div>
+          <div class="kontak-item">
+            <div class="kontak-item-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <div class="kontak-item-label">Telepon</div>
+              <a class="kontak-item-value" href="tel:031222929922" style="text-decoration:underline;text-underline-offset:3px;">0312 2292 9922</a>
+            </div>
+          </div>
+          <div class="kontak-item">
+            <div class="kontak-item-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div class="kontak-item-label">Email</div>
+              <div class="kontak-item-value">info@smkn2mojokerto.sch.id</div>
+            </div>
+          </div>
+          <div class="kontak-item">
+            <div class="kontak-item-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <div class="kontak-item-label">Jam Operasional</div>
+              <div class="kontak-item-value">Senin–Jumat: 07.00–16.00 WIB</div>
+            </div>
+          </div>
+        </div>
+        <div class="sosmed-row">
+          <a href="#" class="sosmed-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="sosmed-btn"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="sosmed-btn"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="sosmed-btn"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="sosmed-btn"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="kontak-map" data-reveal="right">
+        <div class="map-grid"></div>
+        <div class="map-placeholder">
+          <i class="fas fa-map-marked-alt"></i>
+          <p>Jl. Raya Pulorejo, Kel. Pulorejo<br>Kec. Prajurit Kulon, Kota Mojokerto</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Jalan+Raya+Pulorejo%2C+Kelurahan+Pulorejo%2C+Kecamatan+Prajurit+Kulon%2C+Kota+Mojokerto%2C+Jawa+Timur+61325" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:1rem;font-size:0.8rem">
+            <i class="fas fa-external-link-alt"></i> Buka di Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer-main">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-name">SMK Negeri 2 Mojokerto</div>
+        <div class="footer-brand-sub">Sekolah Menengah Kejuruan Unggulan</div>
+        <div class="footer-brand-desc">Mencetak lulusan vokasi berkualitas, berkarakter, dan siap bersaing di era global.</div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Tautan</div>
+        <div class="footer-links-list">
+          <a href="#">Beranda</a>
+          <a href="#">Profil</a>
+          <a href="#">Jurusan</a>
+          <a href="#">Berita</a>
+          <a href="#">Galeri</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Kontak</div>
+        <div class="footer-links-list">
+          <a href="#">Telepon</a>
+          <a href="#">Email</a>
+          <a href="#">Alamat</a>
+          <a href="#">Jam Operasional</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Legal</div>
+        <div class="footer-links-list">
+          <a href="#">Kebijakan Privasi</a>
+          <a href="#">Syarat &amp; Ketentuan</a>
+          <a href="school-roadmap.html">Roadmap Sekolah</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer-bottom">
+  <div class="container">
+    <div class="footer-bottom-inner">
+      <span>&copy; 2025 SMK Negeri 2 Mojokerto. Hak Cipta Dilindungi.</span>
+      <div class="footer-links">
+        <a href="#">Kebijakan Privasi</a>
+        <a href="#">Syarat &amp; Ketentuan</a>
+        <a href="school-roadmap.html">Roadmap Sekolah</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ CHATBOT SIBOT -->
+<div class="sibot-fab">
+  <div class="sibot-window" id="sibotWindow">
+    <div class="sibot-header">
+      <div class="sibot-avatar"><i class="fas fa-robot"></i></div>
+      <div>
+        <div class="sibot-name">SIBOT — Asisten SMKN 2</div>
+        <div class="sibot-status">Online sekarang</div>
+      </div>
+      <i class="fas fa-times sibot-close" onclick="toggleSibot()"></i>
+    </div>
+    <div class="sibot-messages" id="sibotMessages">
+      <div class="msg msg-bot">
+        <div class="msg-avatar"><i class="fas fa-robot"></i></div>
+        <div>
+          <div class="msg-bubble">Halo! Saya SIBOT, asisten virtual SMK Negeri 2 Mojokerto. Ada yang bisa saya bantu?</div>
+          <div class="msg-time">Sekarang</div>
+        </div>
+      </div>
+    </div>
+    <div class="sibot-quick">
+      <button class="quick-btn" onclick="sendQuick('Jurusan apa saja?')"><i class="fas fa-graduation-cap"></i> Jurusan</button>
+      <button class="quick-btn" onclick="sendQuick('Info PPDB 2025')"><i class="fas fa-file-signature"></i> PPDB</button>
+      <button class="quick-btn" onclick="sendQuick('Ekskul apa saja?')"><i class="fas fa-people-group"></i> Ekskul</button>
+      <button class="quick-btn" onclick="sendQuick('Jadwal sekolah')"><i class="fas fa-calendar-days"></i> Jadwal</button>
+      <button class="quick-btn" onclick="sendQuick('Info PKL')"><i class="fas fa-building"></i> PKL</button>
+      <button class="quick-btn" onclick="sendQuick('Kontak sekolah')"><i class="fas fa-phone"></i> Kontak</button>
+    </div>
+    <div class="sibot-input-row">
+      <input type="text" class="sibot-input" id="sibotInput" placeholder="Ketik pertanyaan..." onkeydown="if(event.key==='Enter')sendMsg()" />
+      <button class="sibot-send" onclick="sendMsg()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <button class="sibot-toggle" onclick="toggleSibot()">
+    <i class="fas fa-robot" id="sibotIcon"></i>
+    <div class="sibot-badge">1</div>
+  </button>
+</div>
+
+<!-- ============================================================ ACCESSIBILITY WIDGET -->
+<div class="a11y-widget">
+  <div class="a11y-panel" id="a11yPanel">
+    <div class="a11y-panel-title"><i class="fas fa-universal-access"></i> Pengaturan Aksesibilitas</div>
+
+    <div class="a11y-group">
+      <div class="a11y-group-label"><i class="fas fa-text-height"></i> Ukuran Teks</div>
+      <div class="a11y-btn-row">
+        <button class="a11y-btn" id="btnTextNormal" onclick="setTextSize('normal')">A</button>
+        <button class="a11y-btn" id="btnTextLg" onclick="setTextSize('lg')">A+</button>
+        <button class="a11y-btn" id="btnTextXl" onclick="setTextSize('xl')">A++</button>
+      </div>
+    </div>
+
+    <div class="a11y-group">
+      <div class="a11y-group-label"><i class="fas fa-circle-half-stroke"></i> Mode Kontras</div>
+      <div class="a11y-btn-row">
+        <button class="a11y-btn" id="btnContrastNormal" onclick="setContrast('normal')">Normal</button>
+        <button class="a11y-btn" id="btnContrastDark" onclick="setContrast('dark')">Dark</button>
+        <button class="a11y-btn" id="btnContrastHigh" onclick="setContrast('high')">Tinggi</button>
+      </div>
+    </div>
+
+    <div class="a11y-group">
+      <div class="a11y-group-label"><i class="fas fa-book-open"></i> Font Ramah Disleksia</div>
+      <div class="a11y-toggle-row">
+        <span class="a11y-toggle-label">Aktifkan font disleksia</span>
+        <label class="a11y-switch">
+          <input type="checkbox" id="dyslexicToggle" onchange="toggleDyslexic(this.checked)" />
+          <span class="a11y-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="a11y-group">
+      <div class="a11y-group-label"><i class="fas fa-arrows-up-down"></i> Jarak Antar Baris</div>
+      <div class="a11y-btn-row">
+        <button class="a11y-btn" id="btnLineNormal" onclick="setLineHeight('normal')">Normal</button>
+        <button class="a11y-btn" id="btnLineWide" onclick="setLineHeight('wide')">Lebar</button>
+        <button class="a11y-btn" id="btnLineXwide" onclick="setLineHeight('xwide')">Sangat Lebar</button>
+      </div>
+    </div>
+
+    <button class="a11y-reset" onclick="resetA11y()"><i class="fas fa-undo"></i> Reset ke Default</button>
+  </div>
+  <button class="a11y-toggle" onclick="toggleA11y()" title="Pengaturan Aksesibilitas">
+    <i class="fas fa-universal-access"></i>
+  </button>
+</div>
+
+<!-- ============================================================ JAVASCRIPT -->
+<script>
+  /* ---- Intro Video ---- */
+  (function() {
+    var layer = document.getElementById('heroIntroLayer');
+    var video = document.getElementById('introVideo');
+    var skipBtn = document.getElementById('introSkipBtn');
+    var finished = false;
+
+    if (!layer || !video || !skipBtn) return;
+
+    function endIntro() {
+      if (finished) return;
+      finished = true;
+      layer.classList.add('intro-hide');
+      setTimeout(function() {
+        if (layer && layer.parentNode) layer.parentNode.removeChild(layer);
+      }, 750);
+    }
+
+    video.addEventListener('ended', endIntro);
+    video.addEventListener('error', endIntro);
+    skipBtn.addEventListener('click', endIntro);
+
+    /* Jika file video belum ada / gagal dimuat, jangan biarkan pengunjung nyangkut di layar intro */
+    video.addEventListener('stalled', endIntro);
+    video.addEventListener('loadedmetadata', function() {
+      if (!isFinite(video.duration) || video.duration <= 0) endIntro();
+    });
+
+    /* Jika browser memblokir autoplay, tetap tampilkan tombol lewati */
+    var playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(function() { /* biarkan user klik "Lewati Intro" */ });
+    }
+
+    /* Batas maksimum 1 menit sesuai permintaan, jaga-jaga jika video lebih panjang / gagal dimuat */
+    setTimeout(endIntro, 60000);
+  })();
+
+  /* ---- View Transitions API — intercept internal links ---- */
+  if(document.startViewTransition) {
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]');
+      if(!a) return;
+      const href = a.getAttribute('href');
+      if(!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto') || href.startsWith('tel')) return;
+      e.preventDefault();
+      document.startViewTransition(() => { window.location.href = href; });
+    });
+  }
+
+  /* ---- Particles ---- */
+  const pContainer = document.getElementById('heroParticles');
+  for(let i=0;i<20;i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `left:${Math.random()*100}%;width:${Math.random()*3+1}px;height:${Math.random()*3+1}px;animation-duration:${Math.random()*10+8}s;animation-delay:${Math.random()*10}s;--drift:${(Math.random()-0.5)*100}px`;
+    pContainer.appendChild(p);
+  }
+
+  /* ---- Floating Pill Navbar scroll ---- */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 80) { navbar.classList.add('scrolled'); }
+    else { navbar.classList.remove('scrolled'); }
+  });
+
+  /* ---- Mobile nav ---- */
+  document.getElementById('navToggle').addEventListener('click', () => {
+    document.getElementById('navMenu').classList.toggle('open');
+  });
+
+  /* ---- Scroll Reveal ---- */
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('revealed'); revealObs.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  /* ---- Counter Animation ---- */
+  function animateCounter(el, target) {
+    let start = 0; const duration = 2000; const step = target / (duration/16);
+    const hasSuffix = el.innerHTML.includes('+') ? '+' : el.innerHTML.includes('%') ? '%' : '';
+    const timer = setInterval(() => {
+      start += step;
+      if(start >= target) { start = target; clearInterval(timer); }
+      el.innerHTML = Math.floor(start) + (hasSuffix ? '<span>'+hasSuffix+'</span>' : '');
+    }, 16);
+  }
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        const el = e.target;
+        const target = parseInt(el.dataset.count);
+        animateCounter(el, target);
+        counterObs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
+
+  /* ---- Visi Misi Tabs ---- */
+  function switchVM(tab, btn) {
+    document.querySelectorAll('.vm-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.vm-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-'+tab).classList.add('active');
+  }
+
+  /* ---- Countdown ---- */
+  function updateCountdown() {
+    const target = new Date('2025-07-31T23:59:59');
+    const now = new Date();
+    const diff = target - now;
+    if(diff <= 0) { document.getElementById('countdown').innerHTML = '<div style="color:var(--secondary);font-family:var(--font-display);font-weight:700">Pendaftaran Ditutup</div>'; return; }
+    const d = Math.floor(diff/86400000);
+    const h = Math.floor((diff%86400000)/3600000);
+    const m = Math.floor((diff%3600000)/60000);
+    const s = Math.floor((diff%60000)/1000);
+    document.getElementById('cd-hari').textContent = String(d).padStart(2,'0');
+    document.getElementById('cd-jam').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-menit').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-detik').textContent = String(s).padStart(2,'0');
+  }
+  updateCountdown(); setInterval(updateCountdown, 1000);
+
+  /* ---- SIBOT ---- */
+  const sibotResponses = {
+    'jurusan': 'SMK Negeri 2 Mojokerto memiliki 5 program keahlian:\n1. Rekayasa Perangkat Lunak (RPL)\n2. Desain Komunikasi Visual (DKV)\n3. Tata Boga / Kuliner\n4. Agribisnis Pengolahan Hasil Pertanian (APHP)\n5. Layanan Perbankan Syariah (LPS)',
+    'ppdb': 'PPDB 2025/2026 dibuka mulai 1 Juni 2025. Syarat: Ijazah/SKL SMP, rapor, KK, dan foto. Daftar online di portal PPDB kami. Kuota terbatas!',
+    'ekskul': 'Kami memiliki 12 ekstrakurikuler: Basket, Futsal, Bola Voli, Pencak Silat, Paskibra, Pramuka, PMR, Jurnalistik, Banjari, PENA (Seni Mini Teater), Tari, dan Pasus (Pasukan Khusus). Kami juga punya organisasi OSIS.',
+    'jadwal': 'Jam belajar: Senin–Jumat 07.00–15.30 WIB. Sabtu untuk kegiatan ekstrakurikuler. Kantor sekolah buka 07.00–16.00 WIB.',
+    'pkl': 'PKL (Praktik Kerja Lapangan) dilaksanakan di Kelas XI selama 3–6 bulan. Kami memiliki 80+ mitra industri terpercaya. Lihat detail di halaman Portal PKL.',
+    'kontak': 'Hubungi kami:\nAlamat: Jl. Raya Pulorejo, Kel. Pulorejo, Kec. Prajurit Kulon, Kota Mojokerto, Jawa Timur 61325\nTelepon: 0312 2292 9922\nEmail: info@smkn2mojokerto.sch.id\nJam operasional: Senin–Jumat 07.00–16.00 WIB',
+    'roadmap': 'Roadmap Pengembangan SMKN 2 Mojokerto mencakup target 2020–2028+, dari renovasi lab hingga menjadi SMK rujukan nasional. Lihat detail di halaman Roadmap Sekolah!',
+    'default': 'Terima kasih atas pertanyaannya. Untuk informasi lebih lanjut, silakan hubungi kami di 0312 2292 9922 atau kunjungi kantor kami. Saya hanya dapat menjawab pertanyaan seputar SMK Negeri 2 Mojokerto.'
+  };
+
+  function toggleSibot() {
+    const w = document.getElementById('sibotWindow');
+    const icon = document.getElementById('sibotIcon');
+    w.classList.toggle('open');
+    icon.className = w.classList.contains('open') ? 'fas fa-times' : 'fas fa-robot';
+    document.querySelector('.sibot-badge').style.display = w.classList.contains('open') ? 'none' : 'flex';
+  }
+
+  function addMsg(text, isUser) {
+    const msgs = document.getElementById('sibotMessages');
+    const div = document.createElement('div');
+    div.className = 'msg ' + (isUser ? 'msg-user' : 'msg-bot');
+    const now = new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+    div.innerHTML = `
+      <div class="msg-avatar"><i class="fas fa-${isUser?'user':'robot'}"></i></div>
+      <div>
+        <div class="msg-bubble">${text.replace(/\n/g,'<br>')}</div>
+        <div class="msg-time">${now}</div>
+      </div>`;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function showTyping() {
+    const msgs = document.getElementById('sibotMessages');
+    const div = document.createElement('div');
+    div.className = 'msg msg-bot'; div.id = 'typingIndicator';
+    div.innerHTML = `<div class="msg-avatar"><i class="fas fa-robot"></i></div><div class="msg-bubble"><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>`;
+    msgs.appendChild(div); msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function removeTyping() { const t = document.getElementById('typingIndicator'); if(t) t.remove(); }
+
+  function getResponse(text) {
+    const t = text.toLowerCase();
+    if(t.includes('jurusan')||t.includes('program')) return sibotResponses.jurusan;
+    if(t.includes('ppdb')||t.includes('daftar')||t.includes('pendaftaran')) return sibotResponses.ppdb;
+    if(t.includes('ekskul')||t.includes('ekstrakurikuler')) return sibotResponses.ekskul;
+    if(t.includes('jadwal')||t.includes('jam')) return sibotResponses.jadwal;
+    if(t.includes('pkl')||t.includes('magang')||t.includes('praktek')) return sibotResponses.pkl;
+    if(t.includes('kontak')||t.includes('alamat')||t.includes('telepon')||t.includes('hubungi')) return sibotResponses.kontak;
+    if(t.includes('roadmap')||t.includes('pengembangan')) return sibotResponses.roadmap;
+    return sibotResponses.default;
+  }
+
+  function sendMsg() {
+    const input = document.getElementById('sibotInput');
+    const text = input.value.trim();
+    if(!text) return;
+    addMsg(text, true); input.value = '';
+    showTyping();
+    setTimeout(() => { removeTyping(); addMsg(getResponse(text), false); }, 1200);
+  }
+
+  function sendQuick(text) { addMsg(text, true); showTyping(); setTimeout(() => { removeTyping(); addMsg(getResponse(text), false); }, 1000); }
+
+  /* ---- Carousel Jurusan ---- */
+  const jurusanCards = Array.from(document.querySelectorAll('#jurusanStage .jurusan-card'));
+  const jurusanDots = Array.from(document.querySelectorAll('#carouselDots .carousel-dot'));
+  const TOTAL = jurusanCards.length;
+  let jurusanIdx = 0;
+
+  function jurusanRender(idx) {
+    jurusanCards.forEach((card, i) => {
+      card.className = 'jurusan-card';
+      let rel = (i - idx + TOTAL) % TOTAL;
+      if(rel === 0) card.classList.add('pos-center');
+      else if(rel === 1) card.classList.add('pos-right');
+      else if(rel === 2) card.classList.add('pos-hidden-right');
+      else if(rel === TOTAL - 1) card.classList.add('pos-left');
+      else card.classList.add('pos-hidden-left');
+    });
+    jurusanDots.forEach((d,i) => d.classList.toggle('active', i === idx));
+  }
+
+  function jurusanNext() {
+    jurusanIdx = (jurusanIdx + 1) % TOTAL;
+    jurusanRender(jurusanIdx);
+  }
+  function jurusanPrev() {
+    jurusanIdx = (jurusanIdx - 1 + TOTAL) % TOTAL;
+    jurusanRender(jurusanIdx);
+  }
+  function jurusanGoTo(idx) {
+    jurusanIdx = idx;
+    jurusanRender(jurusanIdx);
+  }
+  function jurusanClick(idx) {
+    if(idx !== jurusanIdx) { jurusanGoTo(idx); }
+    else { window.location.href = 'career-roadmap.html'; }
+  }
+
+  document.addEventListener('keydown', e => {
+    if(e.key === 'ArrowLeft') jurusanPrev();
+    if(e.key === 'ArrowRight') jurusanNext();
+  });
+
+  let touchStartX = 0;
+  const stage = document.getElementById('jurusanStage');
+  stage.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', e => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if(Math.abs(diff) > 50) { diff > 0 ? jurusanNext() : jurusanPrev(); }
+  });
+
+  let jurusanTimer = setInterval(jurusanNext, 4000);
+  stage.addEventListener('mouseenter', () => clearInterval(jurusanTimer));
+  stage.addEventListener('mouseleave', () => { jurusanTimer = setInterval(jurusanNext, 4000); });
+  jurusanRender(0);
+
+  /* ---- ACCESSIBILITY WIDGET ---- */
+  function toggleA11y() {
+    document.getElementById('a11yPanel').classList.toggle('open');
+  }
+
+  function loadA11ySettings() {
+    const s = JSON.parse(localStorage.getItem('a11y') || '{}');
+    if(s.textSize) setTextSize(s.textSize, true);
+    if(s.contrast) setContrast(s.contrast, true);
+    if(s.dyslexic) { document.getElementById('dyslexicToggle').checked = true; toggleDyslexic(true, true); }
+    if(s.lineHeight) setLineHeight(s.lineHeight, true);
+  }
+
+  function saveA11y(key, val) {
+    const s = JSON.parse(localStorage.getItem('a11y') || '{}');
+    s[key] = val;
+    localStorage.setItem('a11y', JSON.stringify(s));
+  }
+
+  function setTextSize(size, silent) {
+    document.body.classList.remove('a11y-text-lg','a11y-text-xl');
+    document.querySelectorAll('#btnTextNormal,#btnTextLg,#btnTextXl').forEach(b => b.classList.remove('active'));
+    if(size === 'lg') { document.body.classList.add('a11y-text-lg'); document.getElementById('btnTextLg').classList.add('active'); }
+    else if(size === 'xl') { document.body.classList.add('a11y-text-xl'); document.getElementById('btnTextXl').classList.add('active'); }
+    else { document.getElementById('btnTextNormal').classList.add('active'); }
+    if(!silent) saveA11y('textSize', size);
+  }
+
+  function setContrast(mode, silent) {
+    document.body.classList.remove('a11y-high-contrast','a11y-dark-mode');
+    document.querySelectorAll('#btnContrastNormal,#btnContrastDark,#btnContrastHigh').forEach(b => b.classList.remove('active'));
+    if(mode === 'high') { document.body.classList.add('a11y-high-contrast'); document.getElementById('btnContrastHigh').classList.add('active'); }
+    else if(mode === 'dark') { document.body.classList.add('a11y-dark-mode'); document.getElementById('btnContrastDark').classList.add('active'); }
+    else { document.getElementById('btnContrastNormal').classList.add('active'); }
+    if(!silent) saveA11y('contrast', mode);
+  }
+
+  function toggleDyslexic(on, silent) {
+    document.body.classList.toggle('a11y-dyslexic', on);
+    if(!silent) saveA11y('dyslexic', on);
+  }
+
+  function setLineHeight(mode, silent) {
+    document.body.classList.remove('a11y-line-wide','a11y-line-xwide');
+    document.querySelectorAll('#btnLineNormal,#btnLineWide,#btnLineXwide').forEach(b => b.classList.remove('active'));
+    if(mode === 'wide') { document.body.classList.add('a11y-line-wide'); document.getElementById('btnLineWide').classList.add('active'); }
+    else if(mode === 'xwide') { document.body.classList.add('a11y-line-xwide'); document.getElementById('btnLineXwide').classList.add('active'); }
+    else { document.getElementById('btnLineNormal').classList.add('active'); }
+    if(!silent) saveA11y('lineHeight', mode);
+  }
+
+  function resetA11y() {
+    localStorage.removeItem('a11y');
+    document.body.classList.remove('a11y-text-lg','a11y-text-xl','a11y-high-contrast','a11y-dark-mode','a11y-dyslexic','a11y-line-wide','a11y-line-xwide');
+    document.getElementById('dyslexicToggle').checked = false;
+    document.querySelectorAll('.a11y-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('btnTextNormal').classList.add('active');
+    document.getElementById('btnContrastNormal').classList.add('active');
+    document.getElementById('btnLineNormal').classList.add('active');
+  }
+
+  document.getElementById('btnTextNormal').classList.add('active');
+  document.getElementById('btnContrastNormal').classList.add('active');
+  document.getElementById('btnLineNormal').classList.add('active');
+  loadA11ySettings();
+
+  document.addEventListener('click', e => {
+    if(!e.target.closest('.a11y-widget')) document.getElementById('a11yPanel').classList.remove('open');
+  });
+
+  // Tutup dropdown menu saat klik di luar
+  document.addEventListener('click', function(e) {
+    const nav = document.querySelector('.nav-menu');
+    const toggle = document.getElementById('navToggle');
+    if (!nav.contains(e.target) && !toggle.contains(e.target)) {
+      nav.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>

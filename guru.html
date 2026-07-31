@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guru &amp; Staf — SMK Negeri 2 Mojokerto</title>
+  <meta name="description" content="Profil guru dan staf SMK Negeri 2 Mojokerto." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============================================================ ANNOUNCEMENT BAR -->
+<div class="announce-bar">
+  <div class="container">
+    <div class="announce-ticker" id="announceTicker">
+      <div class="announce-item"><i class="fas fa-bullhorn"></i> PPDB 2025/2026 Dibuka — Daftar Sekarang!</div>
+      <div class="announce-item"><i class="fas fa-trophy"></i> Juara 1 LKS Provinsi Jawa Timur 2024 — Selamat!</div>
+      <div class="announce-item"><i class="fas fa-calendar"></i> Ujian Akhir Semester: 10–20 Juni 2025</div>
+      <div class="announce-item"><i class="fas fa-star"></i> Akreditasi A — SMK Negeri 2 Mojokerto</div>
+      <div class="announce-item"><i class="fas fa-bullhorn"></i> PPDB 2025/2026 Dibuka — Daftar Sekarang!</div>
+      <div class="announce-item"><i class="fas fa-trophy"></i> Juara 1 LKS Provinsi Jawa Timur 2024 — Selamat!</div>
+      <div class="announce-item"><i class="fas fa-calendar"></i> Ujian Akhir Semester: 10–20 Juni 2025</div>
+      <div class="announce-item"><i class="fas fa-star"></i> Akreditasi A — SMK Negeri 2 Mojokerto</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ FLOATING PILL NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo">S2</div>
+      <div class="nav-brand-text">
+        <strong>SMK Negeri 2</strong>
+        <span>Kota Mojokerto</span>
+      </div>
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li class="nav-item"><a href="index.html" class="nav-link">Beranda</a></li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">Profil <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="index.html#sambutan"><i class="fas fa-comment-dots"></i> Sambutan Kepala Sekolah</a>
+          <a href="index.html#profil"><i class="fas fa-eye"></i> Visi &amp; Misi</a>
+          <a href="#"><i class="fas fa-sitemap"></i> Struktur Organisasi</a>
+          <a href="#"><i class="fas fa-certificate"></i> Akreditasi</a>
+          <a href="guru.html" class="active"><i class="fas fa-chalkboard-user"></i> Guru &amp; Staf</a>
+          <a href="school-roadmap.html"><i class="fas fa-road"></i> Roadmap Pengembangan</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="career-roadmap.html" class="nav-link">Program Keahlian</a></li>
+      <li class="nav-item"><a href="index.html#ppdb" class="nav-link">PPDB</a></li>
+      <li class="nav-item"><a href="index.html#berita" class="nav-link">Berita</a></li>
+      <li class="nav-item"><a href="index.html#galeri" class="nav-link">Galeri</a></li>
+      <li class="nav-item"><a href="karya-siswa.html" class="nav-link">Karya Siswa</a></li>
+      <li class="nav-item"><a href="pkl-tracer.html" class="nav-link">PKL &amp; Alumni</a></li>
+      <li class="nav-item"><a href="index.html#ppdb" class="nav-link nav-cta">Daftar PPDB</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============================================================ PAGE HEADER -->
+<section class="page-header">
+  <div class="page-header-orb page-header-orb-1"></div>
+  <div class="page-header-orb page-header-orb-2"></div>
+  <div class="container page-header-inner">
+    <div class="page-breadcrumb"><a href="index.html">Beranda</a> / Guru &amp; Staf</div>
+    <h1>Guru &amp; Staf SMK Negeri 2 Mojokerto</h1>
+    <p>Tenaga pendidik dan kependidikan yang berdedikasi membimbing siswa menjadi lulusan vokasi yang kompeten dan berkarakter. Klik salah satu kartu untuk melihat biodata singkatnya.</p>
+  </div>
+</section>
+
+<!-- ============================================================ GURU & STAF GRID -->
+<section class="section-py" id="guru">
+  <div class="container">
+    <div class="guru-filter" id="guruFilter">
+      <button class="guru-filter-btn active" data-filter="semua">Semua</button>
+      <button class="guru-filter-btn" data-filter="pimpinan">Pimpinan</button>
+      <button class="guru-filter-btn" data-filter="guru">Guru Mapel</button>
+      <button class="guru-filter-btn" data-filter="produktif">Guru Produktif</button>
+      <button class="guru-filter-btn" data-filter="staf">Staf &amp; TU</button>
+    </div>
+
+    <div class="guru-grid" id="guruGrid">
+
+      <div class="guru-card" data-cat="pimpinan" onclick="this.classList.toggle('flipped')">
+        <div class="guru-card-inner">
+          <div class="guru-card-front">
+            <div class="guru-photo" style="background-image:url('images/guru/wakasek-kurikulum.jpg')"></div>
+            <div class="guru-name">[Nama Wakasek Kurikulum]</div>
+            <div class="guru-subject">Wakil Kepala Sekolah Bidang Kurikulum</div>
+            <div class="guru-flip-hint"><i class="fas fa-rotate"></i> Lihat Biodata</div>
+          </div>
+          <div class="guru-card-back">
+            <div class="guru-back-name">[Nama Wakasek Kurikulum], S.Pd.</div>
+            <div class="guru-back-role">Wakil Kepala Sekolah Bidang Kurikulum</div>
+            <p class="guru-back-bio">Mengelola kurikulum sekolah dan memastikan proses pembelajaran berjalan sesuai standar kompetensi. [Ganti dengan biodata singkat asli.]</p>
+            <div class="guru-flip-hint"><i class="fas fa-rotate"></i> Kembali</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="guru-card" data-cat="pimpinan" onclick="this.classList.toggle('flipped')">
+        <div class="guru-card-inner">
+          <div class="guru-card-front">
+            <div class="guru-photo" style="background-image:url('images/guru/wakasek-kesiswaan.jpg')"></div>
+            <div class="guru-name">[Nama Wakasek Kesiswaan]</div>
+            <div class="guru-subject">Wakil Kepala Sekolah Bidang Kesiswaan</div>
+            <div class="guru-flip-hint"><i class="fas fa-rotate"></i> Lihat Biodata</div>
+          </div>
+          <div class="guru-card-back">
+            <div class="guru-back-name">[Nama Wakasek Kesiswaan], S.Pd.</div>
+            <div class="guru-back-role">Wakil Kepala Sekolah Bidang Kesiswaan</div>
+            <p class="guru-back-bio">Membina kegiatan kesiswaan, ekstrakurikuler, dan organisasi OSIS. [Ganti dengan biodata singkat asli.]</p>
+            <div class="guru-flip-hint"><i class="fas fa-rotate"></i> Kembali</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="guru-card" data-cat="produktif" onclick="this.classList.toggle('flipped')">
+        <div class="guru-card-inner">
+          <div class="guru-card-front">
+            <div class="guru-photo" style="background-image:url('images/guru/kajur-rpl.jpg')"></div>
+            <div class="guru-name">[Nama Kajur RPL]</div>
+            <div class="guru-subject">Kepala Program Keahlian RPL</div>
+            <div class="guru-flip-hint"><i class="fas fa-rotate"></i> Lihat Biodata</div>
+          </div>
+          <div class="guru-card-back">
+            <div class="guru-back-name">[Nama Kajur RPL], S.Kom.</div>
+            <div class="guru-back-role">Kepala Program Keahlian Rekayasa Perangkat Lunak</div>
+            <p class="guru-back-bio">Mengajar pemrograman web dan basis data, membimbing siswa RPL menuju sertifikasi kompetensi industri. [Ganti dengan biodata singkat asli.]</p>
+            <div class="guru-flip-hint"><i class="fas fa-rotate"></i> Kembali</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="guru-card" data-cat="produktif" onclick="this.classList.toggle('flipped')">
+        <div class="guru-card-inner">
+          <div class="guru-card-front">
+            <div class="guru-photo" style="background-image:url('images/guru/kajur-dkv.jpg')"></div>
+            <div class="guru-name">[Nama Kajur DKV]</div>
+            <div class="guru-subject">Kepala Program Keahlian DKV</div>
+            <div class="guru-flip-hint"><i class="fas fa-rotate"></i> Lihat Biodata</div>
+          </div>
+          <div class="guru-card-back">
+            <div class="guru-back-name">[Nama Kajur DKV], S.Ds.</div>
+            <div class="guru-back-role">Kepala Program Keahlian Desain Komunikasi Visual</div>
+            <p class="guru-back-bio">Mengajar desain grafis dan produksi multimedia, aktif membina siswa untuk lomba desain tingkat provinsi. [Ganti dengan biodata singkat asli.]</p>
+            <div class="guru-flip-hint"><i class="fas fa-rotate"></i> Kembali</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="guru-card" data-cat="produktif" onclick="this.classList.toggle('flipped')">
+        <div class="guru-card-inner">
+          <div class="guru-card-front">
+            <div class="guru-photo" style="background-image:url('images/guru/kajur-kuliner.jpg')"></div>
+            <div class="guru-name">[Nama Kajur Kuliner]</div>
+            <div class="guru-subject">Kepala Program Keahlian Tata Boga</div>
+            <div class="guru-flip-hint"><i class="fas fa-rotate"></i> Lihat Biodata</div>
+          </div>
+          <div class="guru-card-back">
+            <div class="guru-back-name">[Nama Kajur Kuliner], S.Pd.</div>
+            <div class="guru-back-role">Kepala Program Keahlian Tata Boga / Kuliner</div>
+            <p class="guru-back-bio">Mengajar seni kuliner dan manajemen dapur, membimbing siswa dalam praktik industri perhotelan. [Ganti dengan biodata singkat asli.]</p>
+            <div class="guru-flip-hint"><i class="fas fa-rotate"></i> Kembali</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="guru-card" data-cat="guru" onclick="this.classList.toggle('flipped')">
+        <div class="guru-card-inner">
+          <div class="guru-card-front">
+            <div class="guru-photo" style="background-image:url('images/guru/guru-matematika.jpg')"></div>
+            <div class="guru-name">[Nama Guru Matematika]</div>
+            <div class="guru-subject">Guru Matematika</div>
+            <div class="guru-flip-hint"><i class="fas fa-rotate"></i> Lihat Biodata</div>
+          </div>
+          <div class="guru-card-back">
+            <div class="guru-back-name">[Nama Guru Matematika], S.Pd.</div>
+            <div class="guru-back-role">Guru Mata Pelajaran Matematika</div>
+            <p class="guru-back-bio">Mengajar Matematika untuk kelas X–XII di seluruh program keahlian. [Ganti dengan biodata singkat asli.]</p>
+            <div class="guru-flip-hint"><i class="fas fa-rotate"></i> Kembali</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="guru-card" data-cat="guru" onclick="this.classList.toggle('flipped')">
+        <div class="guru-card-inner">
+          <div class="guru-card-front">
+            <div class="guru-photo" style="background-image:url('images/guru/guru-bahasa-inggris.jpg')"></div>
+            <div class="guru-name">[Nama Guru Bahasa Inggris]</div>
+            <div class="guru-subject">Guru Bahasa Inggris</div>
+            <div class="guru-flip-hint"><i class="fas fa-rotate"></i> Lihat Biodata</div>
+          </div>
+          <div class="guru-card-back">
+            <div class="guru-back-name">[Nama Guru Bahasa Inggris], S.Pd.</div>
+            <div class="guru-back-role">Guru Mata Pelajaran Bahasa Inggris</div>
+            <p class="guru-back-bio">Mengajar Bahasa Inggris dan membina Klub Bahasa Inggris sekolah. [Ganti dengan biodata singkat asli.]</p>
+            <div class="guru-flip-hint"><i class="fas fa-rotate"></i> Kembali</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="guru-card" data-cat="guru" onclick="this.classList.toggle('flipped')">
+        <div class="guru-card-inner">
+          <div class="guru-card-front">
+            <div class="guru-photo" style="background-image:url('images/guru/guru-bk.jpg')"></div>
+            <div class="guru-name">[Nama Guru BK]</div>
+            <div class="guru-subject">Bimbingan Konseling</div>
+            <div class="guru-flip-hint"><i class="fas fa-rotate"></i> Lihat Biodata</div>
+          </div>
+          <div class="guru-card-back">
+            <div class="guru-back-name">[Nama Guru BK], S.Pd., M.Psi.</div>
+            <div class="guru-back-role">Guru Bimbingan Konseling</div>
+            <p class="guru-back-bio">Mendampingi perkembangan pribadi, sosial, dan karier siswa selama masa sekolah. [Ganti dengan biodata singkat asli.]</p>
+            <div class="guru-flip-hint"><i class="fas fa-rotate"></i> Kembali</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="guru-card" data-cat="staf" onclick="this.classList.toggle('flipped')">
+        <div class="guru-card-inner">
+          <div class="guru-card-front">
+            <div class="guru-photo" style="background-image:url('images/guru/staf-tu.jpg')"></div>
+            <div class="guru-name">[Nama Staf TU]</div>
+            <div class="guru-subject">Staf Tata Usaha</div>
+            <div class="guru-flip-hint"><i class="fas fa-rotate"></i> Lihat Biodata</div>
+          </div>
+          <div class="guru-card-back">
+            <div class="guru-back-name">[Nama Staf TU]</div>
+            <div class="guru-back-role">Staf Tata Usaha</div>
+            <p class="guru-back-bio">Menangani administrasi surat-menyurat dan data siswa. [Ganti dengan biodata singkat asli.]</p>
+            <div class="guru-flip-hint"><i class="fas fa-rotate"></i> Kembali</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="guru-card" data-cat="staf" onclick="this.classList.toggle('flipped')">
+        <div class="guru-card-inner">
+          <div class="guru-card-front">
+            <div class="guru-photo" style="background-image:url('images/guru/staf-perpustakaan.jpg')"></div>
+            <div class="guru-name">[Nama Staf Perpustakaan]</div>
+            <div class="guru-subject">Pustakawan</div>
+            <div class="guru-flip-hint"><i class="fas fa-rotate"></i> Lihat Biodata</div>
+          </div>
+          <div class="guru-card-back">
+            <div class="guru-back-name">[Nama Staf Perpustakaan]</div>
+            <div class="guru-back-role">Pustakawan</div>
+            <p class="guru-back-bio">Mengelola koleksi buku dan layanan perpustakaan sekolah. [Ganti dengan biodata singkat asli.]</p>
+            <div class="guru-flip-hint"><i class="fas fa-rotate"></i> Kembali</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <p style="text-align:center;font-size:0.75rem;color:var(--text-light);margin-top:2.5rem;">
+      * Data di atas masih contoh/placeholder — ganti nama, jabatan, biodata, dan foto sesuai data guru &amp; staf sebenarnya.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================ FOOTER -->
+<div class="footer-bottom">
+  <div class="container">
+    <div class="footer-bottom-inner">
+      <span>&copy; 2025 SMK Negeri 2 Mojokerto. Hak Cipta Dilindungi.</span>
+      <div class="footer-links">
+        <a href="#">Kebijakan Privasi</a>
+        <a href="#">Syarat &amp; Ketentuan</a>
+        <a href="school-roadmap.html">Roadmap Sekolah</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ CHATBOT SIBOT -->
+<div class="sibot-fab">
+  <div class="sibot-window" id="sibotWindow">
+    <div class="sibot-header">
+      <div class="sibot-avatar"><i class="fas fa-robot"></i></div>
+      <div>
+        <div class="sibot-name">SIBOT — Asisten SMKN 2</div>
+        <div class="sibot-status">Online sekarang</div>
+      </div>
+      <i class="fas fa-times sibot-close" onclick="toggleSibot()"></i>
+    </div>
+    <div class="sibot-messages" id="sibotMessages">
+      <div class="msg msg-bot">
+        <div class="msg-avatar"><i class="fas fa-robot"></i></div>
+        <div>
+          <div class="msg-bubble">Halo! Saya SIBOT, asisten virtual SMK Negeri 2 Mojokerto. Ada yang bisa saya bantu?</div>
+          <div class="msg-time">Sekarang</div>
+        </div>
+      </div>
+    </div>
+    <div class="sibot-quick">
+      <button class="quick-btn" onclick="sendQuick('Jurusan apa saja?')"><i class="fas fa-graduation-cap"></i> Jurusan</button>
+      <button class="quick-btn" onclick="sendQuick('Info PPDB 2025')"><i class="fas fa-file-signature"></i> PPDB</button>
+      <button class="quick-btn" onclick="sendQuick('Ekskul apa saja?')"><i class="fas fa-people-group"></i> Ekskul</button>
+      <button class="quick-btn" onclick="sendQuick('Jadwal sekolah')"><i class="fas fa-calendar-days"></i> Jadwal</button>
+      <button class="quick-btn" onclick="sendQuick('Info PKL')"><i class="fas fa-building"></i> PKL</button>
+      <button class="quick-btn" onclick="sendQuick('Kontak sekolah')"><i class="fas fa-phone"></i> Kontak</button>
+    </div>
+    <div class="sibot-input-row">
+      <input type="text" class="sibot-input" id="sibotInput" placeholder="Ketik pertanyaan..." onkeydown="if(event.key==='Enter')sendMsg()" />
+      <button class="sibot-send" onclick="sendMsg()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <button class="sibot-toggle" onclick="toggleSibot()">
+    <i class="fas fa-robot" id="sibotIcon"></i>
+    <div class="sibot-badge">1</div>
+  </button>
+</div>
+
+<!-- ============================================================ ACCESSIBILITY WIDGET -->
+<div class="a11y-widget">
+  <div class="a11y-panel" id="a11yPanel">
+    <div class="a11y-panel-title"><i class="fas fa-universal-access"></i> Pengaturan Aksesibilitas</div>
+
+    <div class="a11y-group">
+      <div class="a11y-group-label"><i class="fas fa-text-height"></i> Ukuran Teks</div>
+      <div class="a11y-btn-row">
+        <button class="a11y-btn" id="btnTextNormal" onclick="setTextSize('normal')">A</button>
+        <button class="a11y-btn" id="btnTextLg" onclick="setTextSize('lg')">A+</button>
+        <button class="a11y-btn" id="btnTextXl" onclick="setTextSize('xl')">A++</button>
+      </div>
+    </div>
+
+    <div class="a11y-group">
+      <div class="a11y-group-label"><i class="fas fa-circle-half-stroke"></i> Mode Kontras</div>
+      <div class="a11y-btn-row">
+        <button class="a11y-btn" id="btnContrastNormal" onclick="setContrast('normal')">Normal</button>
+        <button class="a11y-btn" id="btnContrastDark" onclick="setContrast('dark')">Dark</button>
+        <button class="a11y-btn" id="btnContrastHigh" onclick="setContrast('high')">Tinggi</button>
+      </div>
+    </div>
+
+    <div class="a11y-group">
+      <div class="a11y-group-label"><i class="fas fa-book-open"></i> Font Ramah Disleksia</div>
+      <div class="a11y-toggle-row">
+        <span class="a11y-toggle-label">Aktifkan font disleksia</span>
+        <label class="a11y-switch">
+          <input type="checkbox" id="dyslexicToggle" onchange="toggleDyslexic(this.checked)" />
+          <span class="a11y-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="a11y-group">
+      <div class="a11y-group-label"><i class="fas fa-arrows-up-down"></i> Jarak Antar Baris</div>
+      <div class="a11y-btn-row">
+        <button class="a11y-btn" id="btnLineNormal" onclick="setLineHeight('normal')">Normal</button>
+        <button class="a11y-btn" id="btnLineWide" onclick="setLineHeight('wide')">Lebar</button>
+        <button class="a11y-btn" id="btnLineXwide" onclick="setLineHeight('xwide')">Sangat Lebar</button>
+      </div>
+    </div>
+
+    <button class="a11y-reset" onclick="resetA11y()"><i class="fas fa-undo"></i> Reset ke Default</button>
+  </div>
+  <button class="a11y-toggle" onclick="toggleA11y()" title="Pengaturan Aksesibilitas">
+    <i class="fas fa-universal-access"></i>
+  </button>
+</div>
+
+<!-- ============================================================ JAVASCRIPT -->
+<script>
+  /* ---- View Transitions API — intercept internal links ---- */
+  if(document.startViewTransition) {
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]');
+      if(!a) return;
+      const href = a.getAttribute('href');
+      if(!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto') || href.startsWith('tel')) return;
+      e.preventDefault();
+      document.startViewTransition(() => { window.location.href = href; });
+    });
+  }
+
+  /* ---- Floating Pill Navbar scroll ---- */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 80) { navbar.classList.add('scrolled'); }
+    else { navbar.classList.remove('scrolled'); }
+  });
+
+  /* ---- Mobile nav ---- */
+  document.getElementById('navToggle').addEventListener('click', () => {
+    document.getElementById('navMenu').classList.toggle('open');
+  });
+
+  /* ---- Scroll Reveal ---- */
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('revealed'); revealObs.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  /* ---- Guru filter ---- */
+  const filterBtns = document.querySelectorAll('.guru-filter-btn');
+  const guruCards = document.querySelectorAll('.guru-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.filter;
+      guruCards.forEach(card => {
+        card.classList.remove('flipped');
+        card.style.display = (cat === 'semua' || card.dataset.cat === cat) ? '' : 'none';
+      });
+    });
+  });
+
+  /* ---- SIBOT ---- */
+  const sibotResponses = {
+    'jurusan': 'SMK Negeri 2 Mojokerto memiliki 5 program keahlian:\n1. Rekayasa Perangkat Lunak (RPL)\n2. Desain Komunikasi Visual (DKV)\n3. Tata Boga / Kuliner\n4. Agribisnis Pengolahan Hasil Pertanian (APHP)\n5. Layanan Perbankan Syariah (LPS)',
+    'ppdb': 'PPDB 2025/2026 dibuka mulai 1 Juni 2025. Syarat: Ijazah/SKL SMP, rapor, KK, dan foto. Daftar online di portal PPDB kami. Kuota terbatas!',
+    'ekskul': 'Kami memiliki 12 ekstrakurikuler: Basket, Futsal, Bola Voli, Pencak Silat, Paskibra, Pramuka, PMR, Jurnalistik, Banjari, PENA (Seni Mini Teater), Tari, dan Pasus (Pasukan Khusus). Kami juga punya organisasi OSIS.',
+    'jadwal': 'Jam belajar: Senin–Jumat 07.00–15.30 WIB. Sabtu untuk kegiatan ekstrakurikuler. Kantor sekolah buka 07.00–16.00 WIB.',
+    'pkl': 'PKL (Praktik Kerja Lapangan) dilaksanakan di Kelas XI selama 3–6 bulan. Kami memiliki 80+ mitra industri terpercaya. Lihat detail di halaman Portal PKL.',
+    'kontak': 'Hubungi kami:\nAlamat: Jl. Raya Pulorejo, Kel. Pulorejo, Kec. Prajurit Kulon, Kota Mojokerto, Jawa Timur 61325\nTelepon: 0312 2292 9922\nEmail: info@smkn2mojokerto.sch.id\nJam operasional: Senin–Jumat 07.00–16.00 WIB',
+    'roadmap': 'Roadmap Pengembangan SMKN 2 Mojokerto mencakup target 2020–2028+, dari renovasi lab hingga menjadi SMK rujukan nasional. Lihat detail di halaman Roadmap Sekolah!',
+    'guru': 'Halaman ini menampilkan profil guru dan staf kami. Klik salah satu kartu untuk melihat biodata singkat dan mata pelajaran yang diampu.',
+    'default': 'Terima kasih atas pertanyaannya. Untuk informasi lebih lanjut, silakan hubungi kami di 0312 2292 9922 atau kunjungi kantor kami. Saya hanya dapat menjawab pertanyaan seputar SMK Negeri 2 Mojokerto.'
+  };
+
+  function toggleSibot() {
+    const w = document.getElementById('sibotWindow');
+    const icon = document.getElementById('sibotIcon');
+    w.classList.toggle('open');
+    icon.className = w.classList.contains('open') ? 'fas fa-times' : 'fas fa-robot';
+    document.querySelector('.sibot-badge').style.display = w.classList.contains('open') ? 'none' : 'flex';
+  }
+
+  function addMsg(text, isUser) {
+    const msgs = document.getElementById('sibotMessages');
+    const div = document.createElement('div');
+    div.className = 'msg ' + (isUser ? 'msg-user' : 'msg-bot');
+    const now = new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+    div.innerHTML = `
+      <div class="msg-avatar"><i class="fas fa-${isUser?'user':'robot'}"></i></div>
+      <div>
+        <div class="msg-bubble">${text.replace(/\n/g,'<br>')}</div>
+        <div class="msg-time">${now}</div>
+      </div>`;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function showTyping() {
+    const msgs = document.getElementById('sibotMessages');
+    const div = document.createElement('div');
+    div.className = 'msg msg-bot'; div.id = 'typingIndicator';
+    div.innerHTML = `<div class="msg-avatar"><i class="fas fa-robot"></i></div><div class="msg-bubble"><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>`;
+    msgs.appendChild(div); msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function removeTyping() { const t = document.getElementById('typingIndicator'); if(t) t.remove(); }
+
+  function getResponse(text) {
+    const t = text.toLowerCase();
+    if(t.includes('guru')||t.includes('staf')||t.includes('pengajar')) return sibotResponses.guru;
+    if(t.includes('jurusan')||t.includes('program')) return sibotResponses.jurusan;
+    if(t.includes('ppdb')||t.includes('daftar')||t.includes('pendaftaran')) return sibotResponses.ppdb;
+    if(t.includes('ekskul')||t.includes('ekstrakurikuler')) return sibotResponses.ekskul;
+    if(t.includes('jadwal')||t.includes('jam')) return sibotResponses.jadwal;
+    if(t.includes('pkl')||t.includes('magang')||t.includes('praktek')) return sibotResponses.pkl;
+    if(t.includes('kontak')||t.includes('alamat')||t.includes('telepon')||t.includes('hubungi')) return sibotResponses.kontak;
+    if(t.includes('roadmap')||t.includes('pengembangan')) return sibotResponses.roadmap;
+    return sibotResponses.default;
+  }
+
+  function sendMsg() {
+    const input = document.getElementById('sibotInput');
+    const text = input.value.trim();
+    if(!text) return;
+    addMsg(text, true); input.value = '';
+    showTyping();
+    setTimeout(() => { removeTyping(); addMsg(getResponse(text), false); }, 1200);
+  }
+
+  function sendQuick(text) { addMsg(text, true); showTyping(); setTimeout(() => { removeTyping(); addMsg(getResponse(text), false); }, 1000); }
+
+  /* ---- ACCESSIBILITY WIDGET ---- */
+  function toggleA11y() {
+    document.getElementById('a11yPanel').classList.toggle('open');
+  }
+
+  function loadA11ySettings() {
+    const s = JSON.parse(localStorage.getItem('a11y') || '{}');
+    if(s.textSize) setTextSize(s.textSize, true);
+    if(s.contrast) setContrast(s.contrast, true);
+    if(s.dyslexic) { document.getElementById('dyslexicToggle').checked = true; toggleDyslexic(true, true); }
+    if(s.lineHeight) setLineHeight(s.lineHeight, true);
+  }
+
+  function saveA11y(key, val) {
+    const s = JSON.parse(localStorage.getItem('a11y') || '{}');
+    s[key] = val;
+    localStorage.setItem('a11y', JSON.stringify(s));
+  }
+
+  function setTextSize(size, silent) {
+    document.body.classList.remove('a11y-text-lg','a11y-text-xl');
+    document.querySelectorAll('#btnTextNormal,#btnTextLg,#btnTextXl').forEach(b => b.classList.remove('active'));
+    if(size === 'lg') { document.body.classList.add('a11y-text-lg'); document.getElementById('btnTextLg').classList.add('active'); }
+    else if(size === 'xl') { document.body.classList.add('a11y-text-xl'); document.getElementById('btnTextXl').classList.add('active'); }
+    else { document.getElementById('btnTextNormal').classList.add('active'); }
+    if(!silent) saveA11y('textSize', size);
+  }
+
+  function setContrast(mode, silent) {
+    document.body.classList.remove('a11y-high-contrast','a11y-dark-mode');
+    document.querySelectorAll('#btnContrastNormal,#btnContrastDark,#btnContrastHigh').forEach(b => b.classList.remove('active'));
+    if(mode === 'high') { document.body.classList.add('a11y-high-contrast'); document.getElementById('btnContrastHigh').classList.add('active'); }
+    else if(mode === 'dark') { document.body.classList.add('a11y-dark-mode'); document.getElementById('btnContrastDark').classList.add('active'); }
+    else { document.getElementById('btnContrastNormal').classList.add('active'); }
+    if(!silent) saveA11y('contrast', mode);
+  }
+
+  function toggleDyslexic(on, silent) {
+    document.body.classList.toggle('a11y-dyslexic', on);
+    if(!silent) saveA11y('dyslexic', on);
+  }
+
+  function setLineHeight(mode, silent) {
+    document.body.classList.remove('a11y-line-wide','a11y-line-xwide');
+    document.querySelectorAll('#btnLineNormal,#btnLineWide,#btnLineXwide').forEach(b => b.classList.remove('active'));
+    if(mode === 'wide') { document.body.classList.add('a11y-line-wide'); document.getElementById('btnLineWide').classList.add('active'); }
+    else if(mode === 'xwide') { document.body.classList.add('a11y-line-xwide'); document.getElementById('btnLineXwide').classList.add('active'); }
+    else { document.getElementById('btnLineNormal').classList.add('active'); }
+    if(!silent) saveA11y('lineHeight', mode);
+  }
+
+  function resetA11y() {
+    localStorage.removeItem('a11y');
+    document.body.classList.remove('a11y-text-lg','a11y-text-xl','a11y-high-contrast','a11y-dark-mode','a11y-dyslexic','a11y-line-wide','a11y-line-xwide');
+    document.getElementById('dyslexicToggle').checked = false;
+    document.querySelectorAll('.a11y-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('btnTextNormal').classList.add('active');
+    document.getElementById('btnContrastNormal').classList.add('active');
+    document.getElementById('btnLineNormal').classList.add('active');
+  }
+
+  document.getElementById('btnTextNormal').classList.add('active');
+  document.getElementById('btnContrastNormal').classList.add('active');
+  document.getElementById('btnLineNormal').classList.add('active');
+  loadA11ySettings();
+
+  document.addEventListener('click', e => {
+    if(!e.target.closest('.a11y-widget')) document.getElementById('a11yPanel').classList.remove('open');
+  });
+
+  // Tutup dropdown menu saat klik di luar
+  document.addEventListener('click', function(e) {
+    const nav = document.querySelector('.nav-menu');
+    const toggle = document.getElementById('navToggle');
+    if (!nav.contains(e.target) && !toggle.contains(e.target)) {
+      nav.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>
