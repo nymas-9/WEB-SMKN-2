@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peta Karier &amp; Roadmap Kompetensi — SMK Negeri 2 Mojokerto</title>
+  <meta name="description" content="Peta karier dan roadmap kompetensi tiap program keahlian di SMK Negeri 2 Mojokerto, dari Kelas X sampai pilihan karier." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Custom CSS (dipakai bareng semua halaman — TIDAK diubah) -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- ============================================================
+       CSS KHUSUS HALAMAN INI SAJA — layout dashboard sidebar+panel,
+       supaya tampilannya beda dari index.html (carousel) & guru.html
+       (flip-card grid), meski tetap satu tema warna/font.
+  ============================================================ -->
+  <style>
+    .cr-hero-strip{
+      background: linear-gradient(120deg, var(--bg-alt) 0%, var(--teal-50) 100%);
+      padding: 3rem 0 2.5rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .cr-hero-strip .container{ display:flex; align-items:center; justify-content:space-between; gap:2rem; flex-wrap:wrap; }
+    .cr-hero-strip h2{ font-family:var(--font-display); font-size:1.5rem; font-weight:800; color:var(--text-main); margin-bottom:.4rem; }
+    .cr-hero-strip p{ color:var(--text-muted); font-size:.9rem; max-width:520px; }
+    .cr-hero-badge{
+      display:flex; align-items:center; gap:.6rem;
+      background:var(--surface); border:1px solid var(--border-light); border-radius:16px;
+      padding:.9rem 1.3rem; box-shadow:var(--shadow-sm); flex-shrink:0;
+    }
+    .cr-hero-badge i{ font-size:1.4rem; color:var(--primary); }
+    .cr-hero-badge strong{ display:block; font-family:var(--font-display); font-size:1rem; color:var(--text-main); }
+    .cr-hero-badge span{ font-size:.72rem; color:var(--text-muted); }
+
+    .cr-dashboard{ padding: 3.5rem 0 6rem; }
+    .cr-layout{ display:grid; grid-template-columns: 280px 1fr; gap: 2.5rem; align-items:start; }
+
+    /* --- Sidebar tab jurusan --- */
+    .cr-sidebar{
+      position: sticky; top: 110px;
+      background: var(--surface); border:1px solid var(--border-light); border-radius:20px;
+      padding: .9rem; box-shadow: var(--shadow-sm);
+    }
+    .cr-sidebar-label{ font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--text-light); padding:.6rem .7rem .8rem; }
+    .cr-tab{
+      display:flex; align-items:center; gap:.8rem;
+      width:100%; padding:.85rem .8rem; border-radius:14px;
+      background:none; text-align:left; cursor:pointer; transition: all .25s;
+      margin-bottom:.3rem;
+    }
+    .cr-tab:hover{ background: var(--bg-alt); }
+    .cr-tab.active{ background: linear-gradient(120deg, var(--primary), var(--primary-dark)); box-shadow: var(--shadow-teal); }
+    .cr-tab-icon{
+      width:40px; height:40px; border-radius:11px; flex-shrink:0;
+      display:flex; align-items:center; justify-content:center;
+      background: var(--teal-50); color:var(--primary); font-family:var(--font-display); font-weight:800; font-size:.78rem;
+      transition: all .25s;
+    }
+    .cr-tab.active .cr-tab-icon{ background: rgba(255,255,255,.2); color:#fff; }
+    .cr-tab-name{ font-size:.85rem; font-weight:700; color:var(--text-main); transition: color .25s; }
+    .cr-tab.active .cr-tab-name{ color:#fff; }
+    .cr-tab-sub{ font-size:.68rem; color:var(--text-muted); transition: color .25s; }
+    .cr-tab.active .cr-tab-sub{ color:rgba(255,255,255,.8); }
+
+    /* --- Panel konten --- */
+    .cr-panel{ min-height: 200px; }
+    .cr-panel-head{
+      display:flex; align-items:center; gap:1.1rem; margin-bottom: 2.2rem;
+      padding-bottom: 1.6rem; border-bottom: 1px solid var(--border-light);
+    }
+    .cr-panel-icon{
+      width:64px; height:64px; border-radius:18px; flex-shrink:0;
+      display:flex; align-items:center; justify-content:center;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color:#fff; font-family:var(--font-display); font-weight:800; font-size:1.15rem;
+      box-shadow: var(--shadow-teal);
+    }
+    .cr-panel-head h3{ font-family:var(--font-display); font-size:1.5rem; font-weight:800; color:var(--text-main); }
+    .cr-panel-head p{ font-size:.85rem; color:var(--text-muted); margin-top:.2rem; }
+
+    /* --- Stepper vertikal X/XI/XII --- */
+    .cr-steps{ position:relative; margin-bottom: 2.6rem; }
+    .cr-steps::before{
+      content:''; position:absolute; left:23px; top:14px; bottom:14px; width:2px;
+      background: repeating-linear-gradient(180deg, var(--border-light) 0 8px, transparent 8px 14px);
+    }
+    .cr-step{ display:flex; gap:1.3rem; padding-bottom: 1.8rem; position:relative; }
+    .cr-step:last-child{ padding-bottom:0; }
+    .cr-step-dot{
+      width:48px; height:48px; border-radius:50%; flex-shrink:0; z-index:1;
+      display:flex; align-items:center; justify-content:center;
+      font-family:var(--font-display); font-weight:800; font-size:.78rem;
+      background: var(--surface); border: 2px solid var(--primary); color:var(--primary);
+    }
+    .cr-step:nth-child(3) .cr-step-dot{ background: var(--primary); color:#fff; }
+    .cr-step-body{ background: var(--bg-alt); border:1px solid var(--border-light); border-radius:16px; padding:1.1rem 1.4rem; flex:1; }
+    .cr-step-title{ font-family:var(--font-display); font-weight:700; font-size:.92rem; color:var(--text-main); margin-bottom:.3rem; }
+    .cr-step-desc{ font-size:.82rem; color:var(--text-muted); line-height:1.65; }
+
+    /* --- Sertifikasi & Karier --- */
+    .cr-section-block{ margin-bottom: 2rem; }
+    .cr-section-block h4{ font-family:var(--font-display); font-size:.92rem; font-weight:700; color:var(--text-main); margin-bottom:.9rem; display:flex; align-items:center; gap:.5rem; }
+    .cr-section-block h4 i{ color:var(--primary); }
+    .cr-chip-row{ display:flex; flex-wrap:wrap; gap:.6rem; }
+    .cr-chip{
+      display:inline-flex; align-items:center; gap:.4rem;
+      padding:.5rem 1rem; border-radius:100px; font-size:.78rem; font-weight:600;
+      background: var(--teal-50); color: var(--primary-dark); border:1px solid rgba(9,132,132,.2);
+    }
+    .cr-career-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: .9rem; }
+    .cr-career-card{
+      background:var(--surface); border:1px solid var(--border-light); border-radius:14px;
+      padding:1rem 1.1rem; display:flex; align-items:center; gap:.8rem;
+      transition: all .25s; box-shadow: var(--shadow-sm);
+    }
+    .cr-career-card:hover{ border-color: rgba(9,132,132,.3); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .cr-career-card i{ font-size:1.2rem; color:var(--secondary-dark); flex-shrink:0; }
+    .cr-career-card span{ font-size:.82rem; font-weight:600; color:var(--text-main); }
+
+    .cr-cta-band{
+      margin-top: 1rem;
+      background: linear-gradient(120deg, var(--primary-dark), var(--primary));
+      border-radius: 18px; padding: 1.6rem 1.8rem;
+      display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;
+    }
+    .cr-cta-band div p{ color:#fff; font-family:var(--font-display); font-weight:700; font-size:1rem; margin-bottom:.2rem; }
+    .cr-cta-band div span{ color:rgba(255,255,255,.8); font-size:.8rem; }
+
+    @media (max-width: 900px){
+      .cr-layout{ grid-template-columns: 1fr; }
+      .cr-sidebar{ position:static; display:flex; overflow-x:auto; gap:.5rem; padding:.7rem; }
+      .cr-tab{ flex-direction:column; text-align:center; min-width:110px; margin-bottom:0; gap:.4rem; }
+      .cr-sidebar-label{ display:none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================ ANNOUNCEMENT BAR -->
+<div class="announce-bar">
+  <div class="container">
+    <div class="announce-ticker" id="announceTicker">
+      <div class="announce-item"><i class="fas fa-bullhorn"></i> PPDB 2025/2026 Dibuka — Daftar Sekarang!</div>
+      <div class="announce-item"><i class="fas fa-trophy"></i> Juara 1 LKS Provinsi Jawa Timur 2024 — Selamat!</div>
+      <div class="announce-item"><i class="fas fa-calendar"></i> Ujian Akhir Semester: 10–20 Juni 2025</div>
+      <div class="announce-item"><i class="fas fa-star"></i> Akreditasi A — SMK Negeri 2 Mojokerto</div>
+      <div class="announce-item"><i class="fas fa-bullhorn"></i> PPDB 2025/2026 Dibuka — Daftar Sekarang!</div>
+      <div class="announce-item"><i class="fas fa-trophy"></i> Juara 1 LKS Provinsi Jawa Timur 2024 — Selamat!</div>
+      <div class="announce-item"><i class="fas fa-calendar"></i> Ujian Akhir Semester: 10–20 Juni 2025</div>
+      <div class="announce-item"><i class="fas fa-star"></i> Akreditasi A — SMK Negeri 2 Mojokerto</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ FLOATING PILL NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo">
+        <img src="images/logo smkn2.png" alt="Logo SMK Negeri 2 Mojokerto" />
+      </div>
+      <div class="nav-brand-text">
+        <strong>SMK Negeri 2</strong>
+        <span>Kota Mojokerto</span>
+      </div>
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li class="nav-item"><a href="index.html" class="nav-link">Beranda</a></li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">Profil <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="index.html#sambutan"><i class="fas fa-comment-dots"></i> Sambutan Kepala Sekolah</a>
+          <a href="index.html#profil"><i class="fas fa-eye"></i> Visi &amp; Misi</a>
+          <a href="#"><i class="fas fa-sitemap"></i> Struktur Organisasi</a>
+          <a href="#"><i class="fas fa-certificate"></i> Akreditasi</a>
+          <a href="guru.html"><i class="fas fa-chalkboard-user"></i> Guru &amp; Staf</a>
+          <a href="school-roadmap.html"><i class="fas fa-road"></i> Roadmap Pengembangan</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="career-roadmap.html" class="nav-link active">Program Keahlian</a></li>
+      <li class="nav-item"><a href="index.html#ppdb" class="nav-link">PPDB</a></li>
+      <li class="nav-item"><a href="index.html#berita" class="nav-link">Berita</a></li>
+      <li class="nav-item"><a href="index.html#galeri" class="nav-link">Galeri</a></li>
+      <li class="nav-item"><a href="karya-siswa.html" class="nav-link">Karya Siswa</a></li>
+      <li class="nav-item"><a href="pkl-tracer.html" class="nav-link">PKL &amp; Alumni</a></li>
+      <li class="nav-item"><a href="index.html#ppdb" class="nav-link nav-cta">Daftar PPDB</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============================================================ PAGE HEADER -->
+<section class="page-header">
+  <div class="page-header-orb page-header-orb-1"></div>
+  <div class="page-header-orb page-header-orb-2"></div>
+  <div class="container page-header-inner">
+    <div class="page-breadcrumb"><a href="index.html">Beranda</a> / Program Keahlian</div>
+    <h1>Peta Karier &amp; Roadmap Kompetensi</h1>
+    <p>Lihat jalur belajar tiap program keahlian dari Kelas X sampai XII, sertifikasi yang didapat, dan karier yang bisa kamu tuju setelah lulus.</p>
+  </div>
+</section>
+
+<!-- ============================================================ STRIP INFO -->
+<section class="cr-hero-strip">
+  <div class="container">
+    <div>
+      <h2>Pilih jurusan, lihat jalur kariermu</h2>
+      <p>Klik salah satu program keahlian di sebelah kiri untuk melihat roadmap kompetensi lengkapnya.</p>
+    </div>
+    <div class="cr-hero-badge">
+      <i class="fas fa-route"></i>
+      <div><strong>5 Program Keahlian</strong><span>Roadmap 3 tahun · X sampai XII</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ DASHBOARD JURUSAN -->
+<section class="cr-dashboard">
+  <div class="container cr-layout">
+
+    <!-- Sidebar -->
+    <aside class="cr-sidebar">
+      <div class="cr-sidebar-label">Program Keahlian</div>
+      <div id="crTabs"></div>
+    </aside>
+
+    <!-- Panel -->
+    <div class="cr-panel" id="crPanel"></div>
+
+  </div>
+</section>
+
+<!-- ============================================================ FOOTER -->
+<div class="footer-main">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-name">SMK Negeri 2 Mojokerto</div>
+        <div class="footer-brand-sub">Sekolah Menengah Kejuruan Unggulan</div>
+        <div class="footer-brand-desc">Mencetak lulusan vokasi berkualitas, berkarakter, dan siap bersaing di era global.</div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Tautan</div>
+        <div class="footer-links-list">
+          <a href="index.html">Beranda</a>
+          <a href="index.html#profil">Profil</a>
+          <a href="index.html#jurusan">Jurusan</a>
+          <a href="index.html#berita">Berita</a>
+          <a href="index.html#galeri">Galeri</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Kontak</div>
+        <div class="footer-links-list">
+          <a href="tel:031222929922">0312 2292 9922</a>
+          <a href="mailto:info@smkn2mojokerto.sch.id">info@smkn2mojokerto.sch.id</a>
+          <a href="index.html#kontak">Alamat</a>
+          <a href="index.html#kontak">Jam Operasional</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Legal</div>
+        <div class="footer-links-list">
+          <a href="#">Kebijakan Privasi</a>
+          <a href="#">Syarat &amp; Ketentuan</a>
+          <a href="school-roadmap.html">Roadmap Sekolah</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer-bottom">
+  <div class="container">
+    <div class="footer-bottom-inner">
+      <span>&copy; 2025 SMK Negeri 2 Mojokerto. Hak Cipta Dilindungi.</span>
+      <div class="footer-links">
+        <a href="#">Kebijakan Privasi</a>
+        <a href="#">Syarat &amp; Ketentuan</a>
+        <a href="school-roadmap.html">Roadmap Sekolah</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ CHATBOT SIBOT -->
+<div class="sibot-fab">
+  <div class="sibot-window" id="sibotWindow">
+    <div class="sibot-header">
+      <div class="sibot-avatar"><i class="fas fa-robot"></i></div>
+      <div>
+        <div class="sibot-name">SIBOT — Asisten SMKN 2</div>
+        <div class="sibot-status">Online sekarang</div>
+      </div>
+      <i class="fas fa-times sibot-close" onclick="toggleSibot()"></i>
+    </div>
+    <div class="sibot-messages" id="sibotMessages">
+      <div class="msg msg-bot">
+        <div class="msg-avatar"><i class="fas fa-robot"></i></div>
+        <div>
+          <div class="msg-bubble">Halo! Saya SIBOT, asisten virtual SMK Negeri 2 Mojokerto. Ada yang bisa saya bantu?</div>
+          <div class="msg-time">Sekarang</div>
+        </div>
+      </div>
+    </div>
+    <div class="sibot-quick">
+      <button class="quick-btn" onclick="sendQuick('Jurusan apa saja?')"><i class="fas fa-graduation-cap"></i> Jurusan</button>
+      <button class="quick-btn" onclick="sendQuick('Info PPDB 2025')"><i class="fas fa-file-signature"></i> PPDB</button>
+      <button class="quick-btn" onclick="sendQuick('Ekskul apa saja?')"><i class="fas fa-people-group"></i> Ekskul</button>
+      <button class="quick-btn" onclick="sendQuick('Jadwal sekolah')"><i class="fas fa-calendar-days"></i> Jadwal</button>
+      <button class="quick-btn" onclick="sendQuick('Info PKL')"><i class="fas fa-building"></i> PKL</button>
+      <button class="quick-btn" onclick="sendQuick('Kontak sekolah')"><i class="fas fa-phone"></i> Kontak</button>
+    </div>
+    <div class="sibot-input-row">
+      <input type="text" class="sibot-input" id="sibotInput" placeholder="Ketik pertanyaan..." onkeydown="if(event.key==='Enter')sendMsg()" />
+      <button class="sibot-send" onclick="sendMsg()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <button class="sibot-toggle" onclick="toggleSibot()">
+    <i class="fas fa-robot" id="sibotIcon"></i>
+    <div class="sibot-badge">1</div>
+  </button>
+</div>
+
+<!-- ============================================================ ACCESSIBILITY WIDGET -->
+<div class="a11y-widget">
+  <div class="a11y-panel" id="a11yPanel">
+    <div class="a11y-panel-title"><i class="fas fa-universal-access"></i> Pengaturan Aksesibilitas</div>
+
+    <div class="a11y-group">
+      <div class="a11y-group-label"><i class="fas fa-text-height"></i> Ukuran Teks</div>
+      <div class="a11y-btn-row">
+        <button class="a11y-btn" id="btnTextNormal" onclick="setTextSize('normal')">A</button>
+        <button class="a11y-btn" id="btnTextLg" onclick="setTextSize('lg')">A+</button>
+        <button class="a11y-btn" id="btnTextXl" onclick="setTextSize('xl')">A++</button>
+      </div>
+    </div>
+
+    <div class="a11y-group">
+      <div class="a11y-group-label"><i class="fas fa-circle-half-stroke"></i> Mode Kontras</div>
+      <div class="a11y-btn-row">
+        <button class="a11y-btn" id="btnContrastNormal" onclick="setContrast('normal')">Normal</button>
+        <button class="a11y-btn" id="btnContrastDark" onclick="setContrast('dark')">Dark</button>
+        <button class="a11y-btn" id="btnContrastHigh" onclick="setContrast('high')">Tinggi</button>
+      </div>
+    </div>
+
+    <div class="a11y-group">
+      <div class="a11y-group-label"><i class="fas fa-book-open"></i> Font Ramah Disleksia</div>
+      <div class="a11y-toggle-row">
+        <span class="a11y-toggle-label">Aktifkan font disleksia</span>
+        <label class="a11y-switch">
+          <input type="checkbox" id="dyslexicToggle" onchange="toggleDyslexic(this.checked)" />
+          <span class="a11y-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="a11y-group">
+      <div class="a11y-group-label"><i class="fas fa-arrows-up-down"></i> Jarak Antar Baris</div>
+      <div class="a11y-btn-row">
+        <button class="a11y-btn" id="btnLineNormal" onclick="setLineHeight('normal')">Normal</button>
+        <button class="a11y-btn" id="btnLineWide" onclick="setLineHeight('wide')">Lebar</button>
+        <button class="a11y-btn" id="btnLineXwide" onclick="setLineHeight('xwide')">Sangat Lebar</button>
+      </div>
+    </div>
+
+    <button class="a11y-reset" onclick="resetA11y()"><i class="fas fa-undo"></i> Reset ke Default</button>
+  </div>
+  <button class="a11y-toggle" onclick="toggleA11y()" title="Pengaturan Aksesibilitas">
+    <i class="fas fa-universal-access"></i>
+  </button>
+</div>
+
+<!-- ============================================================ JAVASCRIPT -->
+<script>
+  /* ---- View Transitions API — intercept internal links ---- */
+  if(document.startViewTransition) {
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]');
+      if(!a) return;
+      const href = a.getAttribute('href');
+      if(!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto') || href.startsWith('tel')) return;
+      e.preventDefault();
+      document.startViewTransition(() => { window.location.href = href; });
+    });
+  }
+
+  /* ---- Floating Pill Navbar scroll ---- */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 80) { navbar.classList.add('scrolled'); }
+    else { navbar.classList.remove('scrolled'); }
+  });
+
+  /* ---- Mobile nav ---- */
+  document.getElementById('navToggle').addEventListener('click', () => {
+    document.getElementById('navMenu').classList.toggle('open');
+  });
+
+  /* ---- Dropdown Profil: klik untuk buka/tutup ---- */
+  document.querySelectorAll('.nav-item').forEach(item => {
+    const trigger = item.querySelector(':scope > a.nav-link');
+    const menu = item.querySelector('.dropdown-menu');
+    if(!trigger || !menu) return;
+    trigger.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      const alreadyOpen = item.classList.contains('dropdown-open');
+      document.querySelectorAll('.nav-item.dropdown-open').forEach(i => i.classList.remove('dropdown-open'));
+      if(!alreadyOpen) item.classList.add('dropdown-open');
+    });
+  });
+  document.addEventListener('click', e => {
+    if(!e.target.closest('.nav-item')) {
+      document.querySelectorAll('.nav-item.dropdown-open').forEach(i => i.classList.remove('dropdown-open'));
+    }
+  });
+
+  /* ============================================================
+     DATA ROADMAP JURUSAN — ganti/isi ulang sesuai kurikulum asli
+     sekolah kapan saja, strukturnya sudah rapi per jurusan.
+  ============================================================ */
+  const jurusanData = [
+    {
+      abbr: 'RPL', name: 'Rekayasa Perangkat Lunak', sub: 'Teknologi Informasi',
+      steps: [
+        { title: 'Kelas X — Dasar Pemrograman', desc: 'Algoritma, logika komputer, dasar bahasa pemrograman, dan dasar desain antarmuka (UI).' },
+        { title: 'Kelas XI — Pengembangan Aplikasi', desc: 'Framework web (front-end &amp; back-end), basis data, serta praktik membangun proyek aplikasi tim.' },
+        { title: 'Kelas XII — Proyek &amp; Sertifikasi', desc: 'Pengembangan aplikasi lanjutan, uji kompetensi keahlian (UKK), dan PKL di startup/software house.' }
+      ],
+      sertifikasi: ['Uji Kompetensi Keahlian (UKK) RPL', 'Sertifikasi Kompetensi Programmer', 'Sertifikasi mitra industri (jika tersedia)'],
+      karier: [
+        { icon: 'fa-laptop-code', name: 'Web Developer' },
+        { icon: 'fa-mobile-screen-button', name: 'Mobile App Developer' },
+        { icon: 'fa-vial', name: 'QA Tester' },
+        { icon: 'fa-code', name: 'Software Engineer Junior' }
+      ],
+      mitra: 'Perusahaan software house dan startup teknologi lokal.'
+    },
+    {
+      abbr: 'DKV', name: 'Desain Komunikasi Visual', sub: 'Seni &amp; Desain',
+      steps: [
+        { title: 'Kelas X — Dasar Desain', desc: 'Dasar seni rupa, tipografi, teori warna, dan dasar desain grafis.' },
+        { title: 'Kelas XI — Produksi Kreatif', desc: 'Desain digital (software desain), fotografi dasar, videografi, dan branding.' },
+        { title: 'Kelas XII — Portofolio &amp; Industri', desc: 'Produksi karya kreatif untuk portofolio digital, uji kompetensi, dan PKL di agensi kreatif/percetakan.' }
+      ],
+      sertifikasi: ['Uji Kompetensi Keahlian (UKK) DKV', 'Sertifikasi Kompetensi Desain Grafis'],
+      karier: [
+        { icon: 'fa-pen-nib', name: 'Graphic Designer' },
+        { icon: 'fa-video', name: 'Content Creator' },
+        { icon: 'fa-camera-retro', name: 'Videographer' },
+        { icon: 'fa-palette', name: 'Illustrator' }
+      ],
+      mitra: 'Agensi kreatif, percetakan, dan rumah produksi.'
+    },
+    {
+      abbr: 'KLNR', name: 'Tata Boga / Kuliner', sub: 'Pariwisata &amp; Kuliner',
+      steps: [
+        { title: 'Kelas X — Dasar Boga', desc: 'Sanitasi &amp; higiene dapur, pengenalan bahan makanan, dan teknik memasak dasar.' },
+        { title: 'Kelas XI — Pengolahan Lanjutan', desc: 'Masakan Indonesia &amp; kontinental, pastry &amp; bakery, serta penyajian makanan.' },
+        { title: 'Kelas XII — Manajemen Dapur', desc: 'Manajemen dapur, food styling, uji kompetensi, dan PKL di hotel/restoran.' }
+      ],
+      sertifikasi: ['Uji Kompetensi Keahlian (UKK) Tata Boga', 'Sertifikasi Kompetensi Kuliner'],
+      karier: [
+        { icon: 'fa-kitchen-set', name: 'Cook / Chef' },
+        { icon: 'fa-cookie', name: 'Pastry Chef' },
+        { icon: 'fa-camera', name: 'Food Stylist' },
+        { icon: 'fa-store', name: 'Wirausaha Kuliner' }
+      ],
+      mitra: 'Hotel berbintang, restoran, dan layanan katering.'
+    },
+    {
+      abbr: 'APHP', name: 'Agribisnis Pengolahan Hasil Pertanian', sub: 'Agribisnis',
+      steps: [
+        { title: 'Kelas X — Dasar Agribisnis', desc: 'Dasar agribisnis, pengenalan hasil pertanian, dan sanitasi produksi pangan.' },
+        { title: 'Kelas XI — Teknologi Pengolahan', desc: 'Teknologi pengolahan pangan, pengemasan produk, dan dasar quality control.' },
+        { title: 'Kelas XII — Produksi &amp; Wirausaha', desc: 'Produksi skala industri, kewirausahaan agribisnis, dan PKL di industri pangan.' }
+      ],
+      sertifikasi: ['Uji Kompetensi Keahlian (UKK) APHP', 'Sertifikasi Kompetensi Pengolahan Hasil Pertanian'],
+      karier: [
+        { icon: 'fa-magnifying-glass', name: 'Quality Control Pangan' },
+        { icon: 'fa-industry', name: 'Teknisi Pengolahan Pangan' },
+        { icon: 'fa-seedling', name: 'Wirausaha Agribisnis' }
+      ],
+      mitra: 'Industri pengolahan pangan dan UMKM agribisnis.'
+    },
+    {
+      abbr: 'LPS', name: 'Layanan Perbankan Syariah', sub: 'Keuangan &amp; Perbankan',
+      steps: [
+        { title: 'Kelas X — Dasar Ekonomi &amp; Syariah', desc: 'Dasar ekonomi, akuntansi, dan pengenalan prinsip perbankan syariah.' },
+        { title: 'Kelas XI — Produk &amp; Layanan Bank', desc: 'Produk &amp; layanan bank syariah, akuntansi perbankan, dan praktik teller/customer service.' },
+        { title: 'Kelas XII — Praktik Industri', desc: 'Dasar manajemen risiko, uji kompetensi, dan PKL di lembaga keuangan syariah.' }
+      ],
+      sertifikasi: ['Uji Kompetensi Keahlian (UKK) LPS', 'Sertifikasi Kompetensi Perbankan Syariah'],
+      karier: [
+        { icon: 'fa-money-check-dollar', name: 'Teller Bank' },
+        { icon: 'fa-headset', name: 'Customer Service Bank' },
+        { icon: 'fa-file-invoice', name: 'Staf Administrasi Keuangan' }
+      ],
+      mitra: 'Bank syariah, koperasi syariah, dan lembaga keuangan mikro.'
+    }
+  ];
+
+  const crTabs = document.getElementById('crTabs');
+  const crPanel = document.getElementById('crPanel');
+
+  function renderTabs(activeIdx){
+    crTabs.innerHTML = jurusanData.map((j,i) => `
+      <button class="cr-tab ${i===activeIdx?'active':''}" onclick="showJurusan(${i})">
+        <div class="cr-tab-icon">${j.abbr.slice(0,3)}</div>
+        <div>
+          <div class="cr-tab-name">${j.name}</div>
+          <div class="cr-tab-sub">${j.sub}</div>
+        </div>
+      </button>
+    `).join('');
+  }
+
+  function renderPanel(idx){
+    const j = jurusanData[idx];
+    crPanel.innerHTML = `
+      <div class="cr-panel-head">
+        <div class="cr-panel-icon">${j.abbr.slice(0,3)}</div>
+        <div>
+          <h3>${j.name}</h3>
+          <p>${j.sub} &middot; Roadmap kompetensi Kelas X &ndash; XII</p>
+        </div>
+      </div>
+
+      <div class="cr-steps">
+        ${j.steps.map(s => `
+          <div class="cr-step">
+            <div class="cr-step-dot"><i class="fas fa-graduation-cap"></i></div>
+            <div class="cr-step-body">
+              <div class="cr-step-title">${s.title}</div>
+              <div class="cr-step-desc">${s.desc}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="cr-section-block">
+        <h4><i class="fas fa-certificate"></i> Sertifikasi yang Didapat</h4>
+        <div class="cr-chip-row">
+          ${j.sertifikasi.map(s => `<div class="cr-chip"><i class="fas fa-check"></i> ${s}</div>`).join('')}
+        </div>
+      </div>
+
+      <div class="cr-section-block">
+        <h4><i class="fas fa-briefcase"></i> Pilihan Karier Setelah Lulus</h4>
+        <div class="cr-career-grid">
+          ${j.karier.map(k => `<div class="cr-career-card"><i class="fas ${k.icon}"></i><span>${k.name}</span></div>`).join('')}
+        </div>
+      </div>
+
+      <div class="cr-cta-band">
+        <div>
+          <p><i class="fas fa-handshake" style="margin-right:.4rem"></i>Mitra Industri Terkait</p>
+          <span>${j.mitra}</span>
+        </div>
+        <a href="index.html#ppdb" class="btn btn-primary"><i class="fas fa-rocket"></i> Daftar Jurusan Ini</a>
+      </div>
+    `;
+  }
+
+  function showJurusan(idx){
+    renderTabs(idx);
+    renderPanel(idx);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    document.getElementById('crPanel').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+
+  // Cek query string ?jurusan=rpl dari link kartu jurusan di beranda
+  (function initFromQuery(){
+    const params = new URLSearchParams(window.location.search);
+    const q = (params.get('jurusan') || '').toLowerCase();
+    let startIdx = 0;
+    const map = { rpl:0, dkv:1, kuliner:2, klnr:2, aphp:3, lps:4 };
+    if (q && map.hasOwnProperty(q)) startIdx = map[q];
+    renderTabs(startIdx);
+    renderPanel(startIdx);
+  })();
+
+  /* ---- SIBOT ---- */
+  const sibotResponses = {
+    'jurusan': 'SMK Negeri 2 Mojokerto memiliki 5 program keahlian:\n1. Rekayasa Perangkat Lunak (RPL)\n2. Desain Komunikasi Visual (DKV)\n3. Tata Boga / Kuliner\n4. Agribisnis Pengolahan Hasil Pertanian (APHP)\n5. Layanan Perbankan Syariah (LPS)\n\nKlik salah satu di sebelah kiri untuk lihat roadmap lengkapnya!',
+    'ppdb': 'PPDB 2025/2026 dibuka mulai 1 Juni 2025. Syarat: Ijazah/SKL SMP, rapor, KK, dan foto. Daftar online di portal PPDB kami. Kuota terbatas!',
+    'ekskul': 'Kami memiliki 12 ekstrakurikuler: Basket, Futsal, Bola Voli, Pencak Silat, Paskibra, Pramuka, PMR, Jurnalistik, Banjari, PENA (Seni Mini Teater), Tari, dan Pasus (Pasukan Khusus). Kami juga punya organisasi OSIS.',
+    'jadwal': 'Jam belajar: Senin–Jumat 07.00–15.30 WIB. Sabtu untuk kegiatan ekstrakurikuler. Kantor sekolah buka 07.00–16.00 WIB.',
+    'pkl': 'PKL (Praktik Kerja Lapangan) dilaksanakan di Kelas XI selama 3–6 bulan. Kami memiliki 80+ mitra industri terpercaya. Lihat detail di halaman Portal PKL.',
+    'kontak': 'Hubungi kami:\nAlamat: Jl. Raya Pulorejo, Kel. Pulorejo, Kec. Prajurit Kulon, Kota Mojokerto, Jawa Timur 61325\nTelepon: 0312 2292 9922\nEmail: info@smkn2mojokerto.sch.id\nJam operasional: Senin–Jumat 07.00–16.00 WIB',
+    'roadmap': 'Roadmap Pengembangan SMKN 2 Mojokerto mencakup target 2020–2028+, dari renovasi lab hingga menjadi SMK rujukan nasional. Lihat detail di halaman Roadmap Sekolah!',
+    'default': 'Terima kasih atas pertanyaannya. Untuk informasi lebih lanjut, silakan hubungi kami di 0312 2292 9922 atau kunjungi kantor kami. Saya hanya dapat menjawab pertanyaan seputar SMK Negeri 2 Mojokerto.'
+  };
+
+  function toggleSibot() {
+    const w = document.getElementById('sibotWindow');
+    const icon = document.getElementById('sibotIcon');
+    w.classList.toggle('open');
+    icon.className = w.classList.contains('open') ? 'fas fa-times' : 'fas fa-robot';
+    document.querySelector('.sibot-badge').style.display = w.classList.contains('open') ? 'none' : 'flex';
+  }
+
+  function addMsg(text, isUser) {
+    const msgs = document.getElementById('sibotMessages');
+    const div = document.createElement('div');
+    div.className = 'msg ' + (isUser ? 'msg-user' : 'msg-bot');
+    const now = new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+    div.innerHTML = `
+      <div class="msg-avatar"><i class="fas fa-${isUser?'user':'robot'}"></i></div>
+      <div>
+        <div class="msg-bubble">${text.replace(/\n/g,'<br>')}</div>
+        <div class="msg-time">${now}</div>
+      </div>`;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function showTyping() {
+    const msgs = document.getElementById('sibotMessages');
+    const div = document.createElement('div');
+    div.className = 'msg msg-bot'; div.id = 'typingIndicator';
+    div.innerHTML = `<div class="msg-avatar"><i class="fas fa-robot"></i></div><div class="msg-bubble"><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>`;
+    msgs.appendChild(div); msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function removeTyping() { const t = document.getElementById('typingIndicator'); if(t) t.remove(); }
+
+  function getResponse(text) {
+    const t = text.toLowerCase();
+    if(t.includes('jurusan')||t.includes('program')) return sibotResponses.jurusan;
+    if(t.includes('ppdb')||t.includes('daftar')||t.includes('pendaftaran')) return sibotResponses.ppdb;
+    if(t.includes('ekskul')||t.includes('ekstrakurikuler')) return sibotResponses.ekskul;
+    if(t.includes('jadwal')||t.includes('jam')) return sibotResponses.jadwal;
+    if(t.includes('pkl')||t.includes('magang')||t.includes('praktek')) return sibotResponses.pkl;
+    if(t.includes('kontak')||t.includes('alamat')||t.includes('telepon')||t.includes('hubungi')) return sibotResponses.kontak;
+    if(t.includes('roadmap')||t.includes('pengembangan')) return sibotResponses.roadmap;
+    return sibotResponses.default;
+  }
+
+  function sendMsg() {
+    const input = document.getElementById('sibotInput');
+    const text = input.value.trim();
+    if(!text) return;
+    addMsg(text, true); input.value = '';
+    showTyping();
+    setTimeout(() => { removeTyping(); addMsg(getResponse(text), false); }, 1200);
+  }
+
+  function sendQuick(text) { addMsg(text, true); showTyping(); setTimeout(() => { removeTyping(); addMsg(getResponse(text), false); }, 1000); }
+
+  /* ---- ACCESSIBILITY WIDGET ---- */
+  function toggleA11y() {
+    document.getElementById('a11yPanel').classList.toggle('open');
+  }
+
+  function loadA11ySettings() {
+    const s = JSON.parse(localStorage.getItem('a11y') || '{}');
+    if(s.textSize) setTextSize(s.textSize, true);
+    if(s.contrast) setContrast(s.contrast, true);
+    if(s.dyslexic) { document.getElementById('dyslexicToggle').checked = true; toggleDyslexic(true, true); }
+    if(s.lineHeight) setLineHeight(s.lineHeight, true);
+  }
+
+  function saveA11y(key, val) {
+    const s = JSON.parse(localStorage.getItem('a11y') || '{}');
+    s[key] = val;
+    localStorage.setItem('a11y', JSON.stringify(s));
+  }
+
+  function setTextSize(size, silent) {
+    document.body.classList.remove('a11y-text-lg','a11y-text-xl');
+    document.querySelectorAll('#btnTextNormal,#btnTextLg,#btnTextXl').forEach(b => b.classList.remove('active'));
+    if(size === 'lg') { document.body.classList.add('a11y-text-lg'); document.getElementById('btnTextLg').classList.add('active'); }
+    else if(size === 'xl') { document.body.classList.add('a11y-text-xl'); document.getElementById('btnTextXl').classList.add('active'); }
+    else { document.getElementById('btnTextNormal').classList.add('active'); }
+    if(!silent) saveA11y('textSize', size);
+  }
+
+  function setContrast(mode, silent) {
+    document.body.classList.remove('a11y-high-contrast','a11y-dark-mode');
+    document.querySelectorAll('#btnContrastNormal,#btnContrastDark,#btnContrastHigh').forEach(b => b.classList.remove('active'));
+    if(mode === 'high') { document.body.classList.add('a11y-high-contrast'); document.getElementById('btnContrastHigh').classList.add('active'); }
+    else if(mode === 'dark') { document.body.classList.add('a11y-dark-mode'); document.getElementById('btnContrastDark').classList.add('active'); }
+    else { document.getElementById('btnContrastNormal').classList.add('active'); }
+    if(!silent) saveA11y('contrast', mode);
+  }
+
+  function toggleDyslexic(on, silent) {
+    document.body.classList.toggle('a11y-dyslexic', on);
+    if(!silent) saveA11y('dyslexic', on);
+  }
+
+  function setLineHeight(mode, silent) {
+    document.body.classList.remove('a11y-line-wide','a11y-line-xwide');
+    document.querySelectorAll('#btnLineNormal,#btnLineWide,#btnLineXwide').forEach(b => b.classList.remove('active'));
+    if(mode === 'wide') { document.body.classList.add('a11y-line-wide'); document.getElementById('btnLineWide').classList.add('active'); }
+    else if(mode === 'xwide') { document.body.classList.add('a11y-line-xwide'); document.getElementById('btnLineXwide').classList.add('active'); }
+    else { document.getElementById('btnLineNormal').classList.add('active'); }
+    if(!silent) saveA11y('lineHeight', mode);
+  }
+
+  function resetA11y() {
+    localStorage.removeItem('a11y');
+    document.body.classList.remove('a11y-text-lg','a11y-text-xl','a11y-high-contrast','a11y-dark-mode','a11y-dyslexic','a11y-line-wide','a11y-line-xwide');
+    document.getElementById('dyslexicToggle').checked = false;
+    document.querySelectorAll('.a11y-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('btnTextNormal').classList.add('active');
+    document.getElementById('btnContrastNormal').classList.add('active');
+    document.getElementById('btnLineNormal').classList.add('active');
+  }
+
+  document.getElementById('btnTextNormal').classList.add('active');
+  document.getElementById('btnContrastNormal').classList.add('active');
+  document.getElementById('btnLineNormal').classList.add('active');
+  loadA11ySettings();
+
+  document.addEventListener('click', e => {
+    if(!e.target.closest('.a11y-widget')) document.getElementById('a11yPanel').classList.remove('open');
+  });
+
+  document.addEventListener('click', function(e) {
+    const nav = document.querySelector('.nav-menu');
+    const toggle = document.getElementById('navToggle');
+    if (!nav.contains(e.target) && !toggle.contains(e.target)) {
+      nav.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>

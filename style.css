@@ -32,7 +32,6 @@
   --bg-main:        #FFFFFF;
   --bg-alt:         #F8FAFC;
   --bg-teal-light:  #E0F2F2;
-  /* Teks utama dilembutkan (sebelumnya #1A1A2E, terlalu gelap/kontras di atas putih) */
   --text-main:      #1E293B;
   --text-muted:     #52667A;
   --text-light:     #94A3B8;
@@ -72,7 +71,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .hero-intro-layer {
   position: absolute;
   inset: 0;
-  z-index: 40; /* di bawah #navbar (1000) & .announce-bar (1001), jadi keduanya tetap terlihat */
+  z-index: 40;
   background: #041A1A;
   overflow: hidden;
   opacity: 1;
@@ -188,16 +187,27 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 #navbar.scrolled { top: 12px; }
 .nav-brand { display: flex; align-items: center; gap: 0.75rem; }
+
+/* ===== LOGO BARU: Pake gambar asli, bentuk persegi (rounded) ===== */
 .nav-logo {
-  width: 40px; height: 40px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-light));
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-display); font-weight: 800; font-size: 0.85rem;
-  color: var(--white);
-  box-shadow: 0 4px 12px var(--primary-glow);
+  width: 45px;
+  height: 45px;
+  border-radius: 10px;
+  overflow: hidden;
   flex-shrink: 0;
+  background: transparent !important; 
+  box-shadow: none; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+.nav-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* ===== END LOGO BARU ===== */
+
 .nav-brand-text strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; color: var(--text-main); line-height: 1.2; }
 .nav-brand-text span { font-size: 0.7rem; color: var(--text-muted); }
 .nav-menu { display: flex; align-items: center; gap: 0.15rem; }
@@ -235,7 +245,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   transition: all 0.3s var(--ease-out-expo);
   box-shadow: 0 16px 48px rgba(0,0,0,0.12);
 }
-.nav-item:hover .dropdown-menu { opacity: 1; pointer-events: all; transform: translateX(-50%) translateY(0); }
+.nav-item:hover .dropdown-menu,
+.nav-item.dropdown-open .dropdown-menu { opacity: 1; pointer-events: all; transform: translateX(-50%) translateY(0); }
 .dropdown-menu a {
   display: flex; align-items: center; gap: 0.75rem;
   padding: 0.6rem 0.9rem;
@@ -710,12 +721,11 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .id-card-photo-wrap {
   position: relative;
   width: 100%;
-  display: flex; flex-direction: column; align-items: center;
+  display: flex; flex-direction: column;
+  align-items: center;
   padding: 0 1rem;
   flex: 1;
 }
-/* Gaya baru: foto tanpa background/bingkai, "menyatu" dengan kartu — nama & jabatan
-   menimpa foto di atas gradasi gelap, seperti contoh poster referensi */
 .id-card-photo-wrap.cutout-style {
   padding: 0;
   justify-content: flex-end;
@@ -773,7 +783,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .id-card-name {
   font-family: var(--font-display);
   font-size: 0.9rem; font-weight: 800;
-  color: var(--primary); text-align: center;
+  color: var(--primary);
+  text-align: center;
   line-height: 1.3;
   margin-top: 0.75rem;
 }
@@ -1046,7 +1057,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .feature-link { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; font-weight: 700; color: var(--primary); transition: gap 0.2s; }
 .feature-link:hover { gap: 0.7rem; }
 
-/* ============================================================ ROADMAP PREVIEW SECTION */
+/* ============================================================ ROADMAP PREVIEW SECTION (WINDING MAP PATH) */
 .roadmap-preview-section {
   background: var(--bg-alt);
   padding: 6rem 0;
@@ -1076,21 +1087,62 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   animation: progressFill 2s var(--ease-out-expo) both;
 }
 @keyframes progressFill { from { width: 0; } }
-.roadmap-timeline-preview {
-  display: grid; grid-template-columns: repeat(6, 1fr); gap: 0;
+
+.roadmap-map {
   position: relative;
+  max-width: 640px;
+  margin: 0 auto;
 }
-.roadmap-timeline-preview::before {
-  content: ''; position: absolute;
-  top: 28px; left: 8.33%; right: 8.33%;
-  height: 2px;
-  background: linear-gradient(90deg, var(--secondary) 0%, var(--secondary) 40%, var(--gray-200) 40%);
+.roadmap-map-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 800 / 1300;
 }
-.rt-item {
-  display: flex; flex-direction: column; align-items: center;
-  padding: 0 0.5rem; text-align: center;
+.roadmap-map-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.road-path-bg {
+  fill: none;
+  stroke: var(--gray-200);
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-dasharray: 2 26;
+}
+.road-path-fill {
+  fill: none;
+  stroke: var(--secondary);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  transition: stroke-dashoffset 2.4s var(--ease-out-expo);
+}
+.roadmap-map-wrap.revealed .road-path-fill { stroke-dashoffset: 550; }
+
+.roadmap-map-node {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transform: translateY(-50%);
+  z-index: 3;
   cursor: pointer;
 }
+.roadmap-map-node.side-left { left: 0; flex-direction: row; }
+.roadmap-map-node.side-right { right: 0; flex-direction: row-reverse; }
+.roadmap-map-node .rt-dot { margin-bottom: 0; flex-shrink: 0; }
+.roadmap-map-node:hover .rt-dot { transform: scale(1.14); }
+.roadmap-map-card { max-width: 220px; }
+.roadmap-map-node.side-left .roadmap-map-card { text-align: left; }
+.roadmap-map-node.side-right .roadmap-map-card { text-align: right; }
+.roadmap-map-node.side-left .rt-year::before,
+.roadmap-map-node.side-right .rt-year::before { display: none; }
+
+.rt-item { display: flex; flex-direction: column; align-items: center; padding: 0 0.5rem; text-align: center; cursor: pointer; }
 .rt-dot {
   width: 56px; height: 56px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
@@ -1098,11 +1150,13 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   position: relative; z-index: 2;
   transition: all 0.3s var(--ease-spring);
   border: 2px solid transparent;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
 }
-.rt-dot.done { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); border-color: rgba(9,132,132,0.5); box-shadow: 0 0 20px rgba(9,132,132,0.3); }
-.rt-dot.running { background: linear-gradient(135deg, var(--primary), var(--primary-light)); border-color: rgba(9,132,132,0.5); box-shadow: 0 0 20px rgba(9,132,132,0.4); animation: runningPulse 2s infinite; }
-.rt-dot.target { background: var(--gray-100); border-color: var(--gray-300); }
-.rt-dot.vision { background: linear-gradient(135deg, rgba(249,168,37,0.15), rgba(230,81,0,0.15)); border-color: rgba(249,168,37,0.4); }
+.rt-dot.done { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); border-color: rgba(9,132,132,0.5); box-shadow: 0 0 20px rgba(9,132,132,0.3); color: var(--white); }
+.rt-dot.running { background: linear-gradient(135deg, var(--primary), var(--primary-light)); border-color: rgba(9,132,132,0.5); box-shadow: 0 0 20px rgba(9,132,132,0.4); animation: runningPulse 2s infinite; color: var(--white); }
+.rt-dot.target { background: var(--gray-100); border-color: var(--gray-300); color: var(--text-muted); }
+.rt-dot.vision { background: linear-gradient(135deg, rgba(249,168,37,0.15), rgba(230,81,0,0.15)); border-color: rgba(249,168,37,0.4); color: var(--secondary-dark); }
 @keyframes runningPulse { 0%,100% { box-shadow: 0 0 20px rgba(9,132,132,0.4); } 50% { box-shadow: 0 0 40px rgba(9,132,132,0.7), 0 0 60px rgba(9,132,132,0.2); } }
 .rt-item:hover .rt-dot { transform: scale(1.15); }
 .rt-year { font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.35rem; }
@@ -1116,6 +1170,14 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .rt-badge.vision { background: rgba(249,168,37,0.12); color: #E65100; }
 .rt-desc { font-size: 0.72rem; color: var(--text-muted); line-height: 1.5; }
 .roadmap-cta { text-align: center; margin-top: 3rem; }
+
+@media (max-width: 480px) {
+  .roadmap-map-node .rt-dot { width: 44px; height: 44px; font-size: 0.9rem; }
+  .roadmap-map-card { max-width: 130px; }
+  .roadmap-map-node { gap: 0.6rem; }
+  .rt-year { font-size: 0.75rem; }
+  .rt-desc { font-size: 0.66rem; }
+}
 
 /* ============================================================ BERITA SECTION */
 .berita-section { background: var(--bg-main); }
@@ -1162,6 +1224,10 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-dark) 100%);
   position: relative; overflow: hidden;
 }
+.ppdb-section .section-label { color: var(--secondary-light); }
+.ppdb-section .section-label::before { background: var(--secondary-light); }
+.ppdb-section .section-title { color: var(--white); }
+.ppdb-section .section-desc { color: rgba(255,255,255,0.85); }
 .ppdb-orb { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
 .ppdb-orb-1 { width: 400px; height: 400px; background: rgba(249,168,37,0.2); top: -100px; right: -100px; }
 .ppdb-orb-2 { width: 300px; height: 300px; background: rgba(255,255,255,0.08); bottom: -50px; left: -50px; }
@@ -1498,16 +1564,10 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 .a11y-reset:hover { background: var(--gray-100); color: var(--text-main); }
 
-/* ============================================================ ACCESSIBILITY: APPLIED STATES
-   (dipisah rapi supaya benar-benar konsisten ke SELURUH komponen,
-   termasuk navbar, dropdown, chatbot, dan panel aksesibilitas itu sendiri) */
+/* ============================================================ ACCESSIBILITY: APPLIED STATES */
 body.a11y-text-lg { font-size: 18px !important; }
 body.a11y-text-xl { font-size: 21px !important; }
 
-/* --white tetap putih literal (untuk teks/ikon di atas warna solid seperti hero, tombol, footer).
-   --surface & --bg-teal-light adalah warna "permukaan kartu" yang SENGAJA berubah
-   mengikuti tema, dipakai oleh navbar, dropdown, chatbot, panel aksesibilitas,
-   ID card, dan section Sambutan Kepala Sekolah. */
 body.a11y-high-contrast {
   --bg-main: #000000 !important;
   --bg-alt: #0d0d0d !important;
@@ -1544,12 +1604,6 @@ body.a11y-dark-mode section { background-color: var(--bg-main) !important; }
 body.a11y-dark-mode .section-title, body.a11y-dark-mode h1, body.a11y-dark-mode h2, body.a11y-dark-mode h3 { color: var(--text-main) !important; }
 body.a11y-dark-mode p, body.a11y-dark-mode span:not(.accent):not(.gold) { color: var(--text-muted) !important; }
 
-/* Sisanya TIDAK perlu override manual lagi — nav-inner, dropdown-menu, sibot-window,
-   a11y-panel, feature-card, berita-item, ekskul-card, kontak-map, carousel-btn,
-   sosmed-btn, lanyard-quote-text, profil-float, dan ID card semuanya sudah memakai
-   var(--surface) / var(--bg-teal-light) langsung di rule aslinya, jadi otomatis ikut
-   berubah tanpa perlu class body.a11y-* tambahan — dan tidak ada lagi "opacity: 1
-   !important" yang bikin dropdown/panel/jendela chatbot kejebak kebuka terus. */
 body.a11y-dark-mode .sibot-input,
 body.a11y-high-contrast .sibot-input { color: var(--text-main) !important; }
 
@@ -1562,8 +1616,6 @@ body.a11y-line-xwide * { line-height: 2.8 !important; }
 @media (max-width: 1024px) {
   .features-grid { grid-template-columns: repeat(2, 1fr); }
   .ekskul-grid { grid-template-columns: repeat(4, 1fr); }
-  .roadmap-timeline-preview { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-  .roadmap-timeline-preview::before { display: none; }
   .lanyard-layout { grid-template-columns: 1fr 1fr; gap: 3rem; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
   .jurusan-card { flex: 0 0 280px; }
@@ -1587,7 +1639,6 @@ body.a11y-line-xwide * { line-height: 2.8 !important; }
   .ekskul-grid { grid-template-columns: repeat(3, 1fr); }
   .galeri-bento { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
   .galeri-item-1, .galeri-item-4 { grid-column: span 2; }
-  .roadmap-timeline-preview { grid-template-columns: repeat(2, 1fr); }
   .hero-circles { left: 50%; width: 600px; height: 600px; }
   .a11y-widget { left: 1rem; bottom: 1.5rem; }
   .sibot-fab { right: 1rem; bottom: 1.5rem; }
@@ -1597,5 +1648,4 @@ body.a11y-line-xwide * { line-height: 2.8 !important; }
 @media (max-width: 480px) {
   .ekskul-grid { grid-template-columns: repeat(2, 1fr); }
   .hero-stats-inner { grid-template-columns: repeat(2, 1fr); }
-  .roadmap-timeline-preview { grid-template-columns: 1fr 1fr; }
 }
